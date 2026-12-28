@@ -23,6 +23,8 @@ export function buildCanonicalUrl(path = "/"): string {
   return `${base}${normalized.replace(/\/+$/, "")}`;
 }
 
+const DEFAULT_OG_IMAGE = "/images/hero/hero-bridal-varanasi-royal.jpg";
+
 /**
  * Builds consistent Next.js Metadata objects with canonical, OpenGraph (en_IN),
  * Twitter card, and safe robots defaults.
@@ -33,20 +35,25 @@ export function createPageMetadata(options: PageMetadataOptions = {}): Metadata 
     description = siteConfig.defaultDescription,
     path = "/",
     noIndex = false,
-    ogImage,
+    ogImage = DEFAULT_OG_IMAGE,
   } = options;
 
   const canonical = buildCanonicalUrl(path);
   const resolvedTitle = title ?? siteConfig.defaultTitle;
+  const isRoot = path === "/" || path === "";
+  const titleAlreadyHasBrand = Boolean(
+    title && title.toLowerCase().includes(siteConfig.brandName.toLowerCase())
+  );
+
+  const metadataTitle: Metadata["title"] = isRoot
+    ? { default: resolvedTitle, template: siteConfig.titleTemplate }
+    : titleAlreadyHasBrand
+      ? { absolute: resolvedTitle }
+      : resolvedTitle;
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title: title
-      ? { default: title, template: siteConfig.titleTemplate }
-      : {
-          default: siteConfig.defaultTitle,
-          template: siteConfig.titleTemplate,
-        },
+    title: metadataTitle,
     description,
     alternates: {
       canonical,
@@ -58,13 +65,13 @@ export function createPageMetadata(options: PageMetadataOptions = {}): Metadata 
       siteName: siteConfig.brandName,
       title: resolvedTitle,
       description,
-      ...(ogImage ? { images: [{ url: ogImage, alt: resolvedTitle }] } : {}),
+      images: [{ url: ogImage, alt: resolvedTitle }],
     },
     twitter: {
-      card: ogImage ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: resolvedTitle,
       description,
-      ...(ogImage ? { images: [ogImage] } : {}),
+      images: [ogImage],
     },
     robots: noIndex
       ? {

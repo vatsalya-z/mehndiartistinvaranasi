@@ -226,6 +226,12 @@ export default function AreasWeServePage() {
               View All Services
             </Link>
             <Link
+              href="/blog/planning-family-and-guest-mehndi-varanasi-weddings"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold-300/50 bg-white/10 px-6 py-2.5 text-sm font-semibold text-gold-300 hover:bg-white/15"
+            >
+              Venue Planning Guide
+            </Link>
+            <Link
               href="/faqs"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold-300/50 bg-white/10 px-6 py-2.5 text-sm font-semibold text-gold-300 hover:bg-white/15"
             >

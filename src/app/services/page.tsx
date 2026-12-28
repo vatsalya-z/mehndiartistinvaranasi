@@ -179,6 +179,130 @@ export default function ServicesDirectoryPage() {
         </Container>
       </section>
 
+      {/* 3B. Answer-First Mehndi Style Comparison Table (AEO) */}
+      <section
+        aria-labelledby="style-comparison-heading"
+        className="border-t border-gold-500/25 bg-[#FBF2E4] py-14 sm:py-16"
+      >
+        <Container>
+          <div className="mx-auto max-w-2xl text-center">
+            <MiniLotusCrest className="mx-auto h-4 w-7 text-gold-600" />
+            <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
+              Quick Style Guide
+            </p>
+            <h2
+              id="style-comparison-heading"
+              className="mt-2 font-serif text-[clamp(1.75rem,3.2vw,2.45rem)] font-bold text-maroon-900"
+            >
+              Which Mehndi Style Fits Your Celebration Best?
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-700">
+              Compare coverage, signature motifs, and typical occasions across
+              our core mehndi categories in Varanasi before sending an enquiry.
+            </p>
+          </div>
+
+          <div className="mt-8 overflow-x-auto rounded-2xl border-[1.5px] border-[#DFC291] bg-[#FFFDF9] shadow-[0_14px_30px_-18px_rgba(63,11,23,0.18)]">
+            <table className="w-full min-w-[660px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#DFC291] bg-[#F6E8D2] text-[11px] font-bold uppercase tracking-[0.14em] text-maroon-900">
+                  <th scope="col" className="px-5 py-3.5">Style</th>
+                  <th scope="col" className="px-5 py-3.5">Coverage</th>
+                  <th scope="col" className="px-5 py-3.5">Signature Motifs</th>
+                  <th scope="col" className="px-5 py-3.5">Best Suited For</th>
+                  <th scope="col" className="px-5 py-3.5 text-right">Details</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DFC291]/55 text-ink-800">
+                {[
+                  {
+                    style: "Bridal Mehndi",
+                    href: "/services/bridal-mehndi-design-varanasi",
+                    coverage: "Full hand, forearm & optional feet",
+                    motifs: "Lotus mandalas, jaali, personalized motifs",
+                    occasions: "Wedding day, main bridal sitting",
+                  },
+                  {
+                    style: "Rajasthani Mehndi",
+                    href: "/services/rajasthani-mehndi-design-varanasi",
+                    coverage: "Detailed elbow-length symmetry",
+                    motifs: "Jaali grids, peacocks, heritage borders",
+                    occasions: "Traditional red/maroon bridal lehengas",
+                  },
+                  {
+                    style: "Marwadi Mehndi",
+                    href: "/services/marwadi-mehndi-design-varanasi",
+                    coverage: "Dense full-hand coverage",
+                    motifs: "Layered classic patterns, minimal gaps",
+                    occasions: "Royal weddings & ceremonial rituals",
+                  },
+                  {
+                    style: "Gujarati Mehndi",
+                    href: "/services/gujarati-mehndi-design-varanasi",
+                    coverage: "Balanced palm & forearm framing",
+                    motifs: "Paisley clusters, floral symmetry",
+                    occasions: "Bridal, garba & family celebrations",
+                  },
+                  {
+                    style: "Arabic Mehndi",
+                    href: "/services/arabic-mehndi-design-varanasi",
+                    coverage: "Airy diagonal trails & open space",
+                    motifs: "Bold florals, leafy bel vines",
+                    occasions: "Engagements, sangeet, bridesmaids",
+                  },
+                  {
+                    style: "Engagement Mehndi",
+                    href: "/services/engagement-mehndi-varanasi",
+                    coverage: "Refined wrist cuffs & ring framing",
+                    motifs: "Delicate vines, petite mandalas",
+                    occasions: "Ring ceremony & pre-wedding shoots",
+                  },
+                  {
+                    style: "Karwa Chauth Mehndi",
+                    href: "/services/karwa-chauth-mehndi-varanasi",
+                    coverage: "Palm mandala to half-forearm",
+                    motifs: "Crescent moon, lotus, bangle cuffs",
+                    occasions: "Karwa Chauth, Teej & vrat rituals",
+                  },
+                  {
+                    style: "Wedding & Family",
+                    href: "/services/wedding-mehndi-varanasi",
+                    coverage: "Custom guest & family tiers",
+                    motifs: "Floral trails, quick palm medallions",
+                    occasions: "Parents, relatives & wedding guests",
+                  },
+                ].map((row) => (
+                  <tr
+                    key={row.style}
+                    className="transition-colors hover:bg-[#FBF3E6]"
+                  >
+                    <th scope="row" className="px-5 py-3.5 font-serif text-[16px] font-bold text-maroon-900">
+                      {row.style}
+                    </th>
+                    <td className="px-5 py-3.5 text-ink-700">{row.coverage}</td>
+                    <td className="px-5 py-3.5 text-ink-700">{row.motifs}</td>
+                    <td className="px-5 py-3.5 text-ink-700">{row.occasions}</td>
+                    <td className="px-5 py-3.5 text-right">
+                      <Link
+                        href={row.href}
+                        className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold uppercase tracking-[0.11em] text-maroon-800 hover:text-gold-700"
+                      >
+                        View
+                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-center text-[11.5px] text-ink-500">
+            Pricing, exact session timing, and availability are confirmed
+            individually after reviewing your event date and venue details.
+          </p>
+        </Container>
+      </section>
+
       {/* 4. Sunlit Architectural Consultation Finale */}
       <section
         aria-labelledby="consultation-finale-heading"

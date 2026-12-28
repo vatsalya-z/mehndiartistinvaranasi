@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { GA4Script } from "@/components/analytics/GA4Script";
+import { GA4Script, GTMNoScript } from "@/components/analytics/GA4Script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -34,12 +34,20 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-export const metadata: Metadata = createPageMetadata({
-  title: "Mehndi Artist in Varanasi | Beautiful Mehndi, Timeless Traditions",
-  description:
-    "Explore bridal, wedding, engagement, festive, Arabic, Rajasthani, Gujarati, Marwadi, sparkle, and Karwa Chauth mehndi artistry in Varanasi, Uttar Pradesh.",
-  path: "/",
-});
+const gscVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "PSQwqmGKWFiW4mbz8RgR0F8eGrn976lLuhx51dPUWTg";
+
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Mehndi Artist in Varanasi | Beautiful Mehndi, Timeless Traditions",
+    description:
+      "Explore bridal, wedding, engagement, festive, Arabic, Rajasthani, Gujarati, Marwadi, sparkle, and Karwa Chauth mehndi artistry in Varanasi, Uttar Pradesh.",
+    path: "/",
+    ogImage: "/images/hero/hero-bridal-varanasi-royal.jpg",
+  }),
+  verification: { google: gscVerification },
+};
 
 export const viewport: Viewport = {
   themeColor: "#3F0B17",
@@ -54,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen bg-ivory-50 font-sans text-ink-900 antialiased">
+        <GTMNoScript />
         <SkipLink />
         <MotionProvider>
           <ConsultationProvider>

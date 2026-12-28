@@ -5,7 +5,7 @@ import { getPublishedRoutes } from "@/lib/seo/routes";
 export default function sitemap(): MetadataRoute.Sitemap {
   return getPublishedRoutes().map((route) => ({
     url: buildCanonicalUrl(route.path),
-    lastModified: route.lastModified ? new Date(route.lastModified) : new Date(),
+    ...(route.lastModified ? { lastModified: new Date(route.lastModified) } : {}),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

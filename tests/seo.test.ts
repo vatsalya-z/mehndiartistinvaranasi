@@ -4,8 +4,21 @@ import {
   validateLocationUniqueness,
   type LocationBlueprint,
 } from "@/config/locations";
+import robots from "@/app/robots";
+import sitemap from "@/app/sitemap";
 import { businessContact, siteConfig } from "@/config/site";
-import { buildLocalBusinessJsonLd, serializeJsonLd } from "@/lib/seo/jsonld";
+import { sanitizeAnalyticsParams } from "@/lib/analytics/ga4";
+import { filterIndexableUrls, submitIndexNowUrls } from "@/lib/seo/indexnow";
+import {
+  buildBlogListJsonLd,
+  buildLocalBusinessJsonLd,
+  buildLocationServiceJsonLd,
+  buildServiceJsonLd,
+  buildWebSiteJsonLd,
+  SCHEMA_IDS,
+  serializeJsonLd,
+} from "@/lib/seo/jsonld";
+import { buildLlmsFullTxt, buildLlmsTxt } from "@/lib/seo/llms";
 import { buildCanonicalUrl, createPageMetadata } from "@/lib/seo/metadata";
 import { footerQuickLinks, footerServiceAreas, primaryNav } from "@/config/navigation";
 import { blogPosts, getAllBlogSlugs } from "@/data/blog";
@@ -195,5 +208,161 @@ describe("Published routes registry (Multi-Page Architecture)", () => {
         expect(slugs.has(nSlug)).toBe(true);
       }
     }
+  });
+});
+
+describe("Technical SEO, AEO, GEO & IndexNow system", () => {
+  it("allows static rendering assets in robots.txt and disallows private/noindex routes", () => {
+    const config = robots();
+    const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
+    const wildcard = rules.find((r) => r.userAgent === "*");
+    expect(wildcard).toBeDefined();
+    expect(wildcard?.allow).toBe("/");
+    expect(wildcard?.disallow).toContain("/api/");
+    expect(wildcard?.disallow).toContain("/thank-you");
+    expect(wildcard?.disallow).not.toContain("/_next/");
+    expect(config.sitemap).toBe(`${siteConfig.url}/sitemap.xml`);
+  });
+
+  it("emits 36 unique canonical URLs with stable lastModified dates in sitemap.xml", () => {
+    const entries = sitemap();
+    const urls = new Set(entries.map((e) => e.url));
+    expect(entries.length).toBe(36);
+    expect(urls.size).toBe(36);
+    expect(urls.has(`${siteConfig.url}/thank-you`)).toBe(false);
+    for (const entry of entries) {
+      expect(entry.url.startsWith(siteConfig.url)).toBe(true);
+      expect(entry.lastModified).toBeInstanceOf(Date);
+    }
+  });
+
+  it("connects JSON-LD entities via deterministic @id links", () => {
+    const website = buildWebSiteJsonLd();
+    const service = buildServiceJsonLd({
+      name: "Bridal Mehndi",
+      description: "Bridal henna in Varanasi",
+      path: "/services/bridal-mehndi-design-varanasi",
+    });
+    const locService = buildLocationServiceJsonLd({
+      locationName: "Lanka",
+      description: "Lanka mehndi service",
+      path: "/areas-we-serve/lanka",
+    });
+    const blog = buildBlogListJsonLd(blogPosts);
+
+    expect(website["@id"]).toBe(SCHEMA_IDS.website);
+    expect(website.publisher).toEqual({ "@id": SCHEMA_IDS.business });
+    expect(service.provider).toEqual({ "@id": SCHEMA_IDS.business });
+    expect(locService.provider).toEqual({ "@id": SCHEMA_IDS.business });
+    expect(blog.publisher).toEqual({ "@id": SCHEMA_IDS.business });
+  });
+
+  it("builds valid /llms.txt and /llms-full.txt referencing all services, locations, and blog posts", () => {
+    const shortDoc = buildLlmsTxt();
+    const fullDoc = buildLlmsFullTxt();
+
+    expect(shortDoc).toContain(`# ${siteConfig.brandName}`);
+    expect(shortDoc).toContain(`${siteConfig.url}/sitemap.xml`);
+    expect(fullDoc).toContain("Detailed Service Catalog (10 Services)");
+    for (const slug of getAllLocationSlugs()) {
+      expect(shortDoc).toContain(`${siteConfig.url}/areas-we-serve/${slug}`);
+      expect(fullDoc).toContain(`${siteConfig.url}/areas-we-serve/${slug}`);
+    }
+    for (const slug of getAllBlogSlugs()) {
+      expect(shortDoc).toContain(`${siteConfig.url}/blog/${slug}`);
+      expect(fullDoc).toContain(`${siteConfig.url}/blog/${slug}`);
+    }
+  });
+
+  it("filters IndexNow URLs strictly to same-host indexable canonicals and handles missing key safely", async () => {
+    const { accepted, rejected } = filterIndexableUrls([
+      "/",
+      "/services/bridal-mehndi-design-varanasi/",
+      `${siteConfig.url}/services/bridal-mehndi-design-varanasi?utm=test#top`,
+      "https://evil.example.com/spam",
+      "/thank-you",
+      "/api/enquiries",
+      "/_next/static/chunk.js",
+    ]);
+
+    expect(accepted).toEqual([
+      siteConfig.url,
+      `${siteConfig.url}/services/bridal-mehndi-design-varanasi`,
+    ]);
+    expect(rejected.length).toBe(4);
+
+    const res = await submitIndexNowUrls(["/services"], { key: "" });
+    expect(res.status).toBe("unconfigured");
+    expect(res.submittedCount).toBe(0);
+  });
+
+  it("strips PII keys from GA4 analytics parameters", () => {
+    const clean = sanitizeAnalyticsParams({
+      page_path: "/blog",
+      page_title: "Mehndi Blog",
+      customer_name: "Priya",
+      phone: "9999999999",
+      email: "test@example.com",
+      notes: "private message",
+    });
+
+    expect(clean).toEqual({
+      page_path: "/blog",
+      page_title: "Mehndi Blog",
+    });
+  });
+
+  it("prevents duplicate brand-name suffixes in createPageMetadata titles", () => {
+    const branded = createPageMetadata({
+      title: "About Mehndi Artist in Varanasi | Our Craft",
+      path: "/about",
+    });
+    expect(branded.title).toEqual({
+      absolute: "About Mehndi Artist in Varanasi | Our Craft",
+    });
+
+    const plain = createPageMetadata({
+      title: "Mehndi Design Gallery",
+      path: "/gallery",
+    });
+    expect(plain.title).toBe("Mehndi Design Gallery");
+  });
+
+  it("mirrors booking_form_success and contact clicks to standard GA4 events without PII", async () => {
+    const { trackEvent } = await import("@/lib/analytics/ga4");
+    const dispatched: Array<{ eventName: string; params: Record<string, unknown> }> = [];
+    const mockWin = {
+      gtag: (cmd: string, name: string, params: Record<string, unknown>) => {
+        if (cmd === "event") dispatched.push({ eventName: name, params });
+      },
+      dataLayer: [] as unknown[],
+      dispatchEvent: () => true,
+    };
+    const prevWindow = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = mockWin;
+    try {
+      trackEvent("booking_form_success", {
+        form_type: "bridal",
+        customer_name: "Secret",
+      });
+      trackEvent("whatsapp_click", {
+        source_location: "header",
+        phone: "9999999999",
+      });
+    } finally {
+      (globalThis as { window?: unknown }).window = prevWindow;
+    }
+
+    expect(dispatched.map((e) => e.eventName)).toEqual([
+      "booking_form_success",
+      "generate_lead",
+      "whatsapp_click",
+      "contact_click",
+    ]);
+    for (const ev of dispatched) {
+      expect(ev.params).not.toHaveProperty("customer_name");
+      expect(ev.params).not.toHaveProperty("phone");
+    }
+    expect(dispatched[3].params).toMatchObject({ enquiry_type: "whatsapp" });
   });
 });

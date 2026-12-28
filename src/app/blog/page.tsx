@@ -15,7 +15,10 @@ import { WhatsAppBookingButton } from "@/components/services/WhatsAppBookingButt
 import { mediaAssets } from "@/config/media";
 import { blogPosts } from "@/data/blog";
 import { buildContactWhatsAppMessage } from "@/lib/booking/whatsapp";
-import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
+import {
+  buildBlogListJsonLd,
+  buildBreadcrumbJsonLd,
+} from "@/lib/seo/jsonld";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -31,6 +34,7 @@ export default function BlogIndexPage() {
     { name: "Home", path: "/" },
     { name: "Blog", path: "/blog" },
   ]);
+  const blogListSchema = buildBlogListJsonLd(blogPosts);
 
   return (
     <>
@@ -132,6 +136,7 @@ export default function BlogIndexPage() {
       </section>
 
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={blogListSchema} />
     </>
   );
 }

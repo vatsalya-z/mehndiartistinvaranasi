@@ -80,7 +80,7 @@ export function MobileRoyalHero() {
           </p>
         </motion.div>
 
-        <motion.h1
+        <motion.p
           id="hero-heading-mobile"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -93,7 +93,7 @@ export function MobileRoyalHero() {
           <span className="mt-0.5 block text-[clamp(2.05rem,9.2vw,2.65rem)] font-semibold italic leading-[1.06] text-[#9B6A1F]">
             Timeless Traditions.
           </span>
-        </motion.h1>
+        </motion.p>
 
         {/* Clean tapered horizontal gold hairlines flanking centered lotus crest */}
         <div

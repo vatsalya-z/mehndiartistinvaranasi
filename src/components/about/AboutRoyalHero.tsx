@@ -293,7 +293,7 @@ export function AboutRoyalHero() {
             </span>
           </div>
 
-          <motion.h1
+          <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
@@ -308,7 +308,7 @@ export function AboutRoyalHero() {
             <span className="block text-[clamp(1.42rem,6vw,2.4rem)] font-medium italic leading-[1.04] text-[#9E7129]">
               Timeless Brides.
             </span>
-          </motion.h1>
+          </motion.p>
 
           <LotusDivider className="my-2 h-3.5 w-28 text-gold-500/80 sm:w-40" />
 

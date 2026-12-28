@@ -1,4 +1,8 @@
 export type GA4EventName =
+  | "page_view"
+  | "view_item"
+  | "generate_lead"
+  | "contact_click"
   | "contact_page_view"
   | "booking_form_start"
   | "booking_form_step_complete"
@@ -23,6 +27,7 @@ const ALLOWED_PARAM_KEYS = new Set([
   "enquiry_type",
   "has_reference_image",
   "page_path",
+  "page_title",
 ]);
 
 export type SafeAnalyticsValue = string | number | boolean;
@@ -58,15 +63,15 @@ declare global {
   }
 }
 
-export function trackEvent(
+function dispatchSingleEvent(
   eventName: GA4EventName,
-  params?: AnalyticsParams
+  safeParams: Record<string, SafeAnalyticsValue>
 ): void {
-  if (typeof window === "undefined") return;
-  const safeParams = sanitizeAnalyticsParams(params);
-
   if (typeof window.gtag === "function") {
     window.gtag("event", eventName, safeParams);
+  } else {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...safeParams });
   }
 
   // Lightweight client event hook for automated verification without sending PII
@@ -75,4 +80,23 @@ export function trackEvent(
       detail: { eventName, params: safeParams },
     })
   );
+}
+
+export function trackEvent(
+  eventName: GA4EventName,
+  params?: AnalyticsParams
+): void {
+  if (typeof window === "undefined") return;
+  const safeParams = sanitizeAnalyticsParams(params);
+  dispatchSingleEvent(eventName, safeParams);
+
+  // Mirror conversion interactions to standard GA4 recommended event names
+  if (eventName === "booking_form_success") {
+    dispatchSingleEvent("generate_lead", safeParams);
+  } else if (eventName === "whatsapp_click" || eventName === "phone_click") {
+    dispatchSingleEvent("contact_click", {
+      ...safeParams,
+      enquiry_type: eventName === "whatsapp_click" ? "whatsapp" : "phone",
+    });
+  }
 }

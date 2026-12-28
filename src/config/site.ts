@@ -41,7 +41,7 @@ export const siteConfig = {
   defaultTitle: "Mehndi Artist in Varanasi | Bridal & Luxury Henna Artistry",
   titleTemplate: "%s | Mehndi Artist in Varanasi",
   defaultDescription:
-    "Foundational architecture for a luxury bridal and occasion mehndi artistry website serving Varanasi, Uttar Pradesh.",
+    "Luxury bridal, wedding, engagement, Arabic, Rajasthani, Marwadi, Gujarati, sparkle, and Karwa Chauth mehndi artistry serving Varanasi, Uttar Pradesh.",
   themeColor: "#3B0A16",
   backgroundColor: "#F7F1E3",
 } as const;

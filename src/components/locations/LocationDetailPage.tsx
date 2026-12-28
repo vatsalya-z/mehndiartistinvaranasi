@@ -27,7 +27,10 @@ import {
 } from "@/data/locations";
 import { getServiceBySlug, type ServicePageData } from "@/data/services";
 import { buildContactWhatsAppMessage } from "@/lib/booking/whatsapp";
-import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
+import {
+  buildBreadcrumbJsonLd,
+  buildLocationServiceJsonLd,
+} from "@/lib/seo/jsonld";
 
 interface LocationDetailPageProps {
   location: LocationPageData;
@@ -39,6 +42,12 @@ export function LocationDetailPage({ location }: LocationDetailPageProps) {
     { name: "Areas We Serve", path: "/areas-we-serve" },
     { name: location.name, path: location.path },
   ]);
+
+  const locationServiceSchema = buildLocationServiceJsonLd({
+    locationName: location.name,
+    description: location.metaDescription,
+    path: location.path,
+  });
 
   const recommendedServices: ServicePageData[] = location.recommendedServiceSlugs
     .map((slug) => getServiceBySlug(slug))
@@ -504,6 +513,7 @@ export function LocationDetailPage({ location }: LocationDetailPageProps) {
       </section>
 
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={locationServiceSchema} />
     </>
   );
 }

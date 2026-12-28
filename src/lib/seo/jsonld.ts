@@ -5,6 +5,12 @@ import {
 } from "@/config/site";
 import { buildCanonicalUrl } from "./metadata";
 
+export const SCHEMA_IDS = {
+  website: `${siteConfig.url}/#website`,
+  organization: `${siteConfig.url}/#organization`,
+  business: `${siteConfig.url}/#business`,
+} as const;
+
 export interface BreadcrumbEntry {
   name: string;
   path: string;
@@ -15,6 +21,18 @@ export interface ServiceJsonLdInput {
   description: string;
   path: string;
   areaServed?: string;
+}
+
+export interface LocationServiceJsonLdInput {
+  locationName: string;
+  description: string;
+  path: string;
+}
+
+export interface BlogListEntry {
+  title: string;
+  path: string;
+  publishedAt: string;
 }
 
 /**
@@ -28,9 +46,11 @@ export function buildWebSiteJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": SCHEMA_IDS.website,
     name: siteConfig.brandName,
     url: siteConfig.url,
     inLanguage: siteConfig.language,
+    publisher: { "@id": SCHEMA_IDS.business },
   };
 }
 
@@ -40,6 +60,7 @@ export function buildOrganizationJsonLd(
   const org: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": SCHEMA_IDS.organization,
     name: siteConfig.brandName,
     url: siteConfig.url,
     logo: buildCanonicalUrl("/images/brand/social-profile-512.png"),
@@ -91,9 +112,11 @@ export function buildLocalBusinessJsonLd(
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "HealthAndBeautyBusiness",
+    "@id": SCHEMA_IDS.business,
     name: siteConfig.brandName,
     url: siteConfig.url,
     logo: buildCanonicalUrl("/images/brand/social-profile-512.png"),
+    image: buildCanonicalUrl("/images/hero/hero-bridal-varanasi-royal.jpg"),
     address,
     areaServed: {
       "@type": "City",
@@ -163,14 +186,48 @@ export function buildServiceJsonLd(
     name: input.name,
     description: input.description,
     url: buildCanonicalUrl(input.path),
-    provider: {
-      "@type": "HealthAndBeautyBusiness",
-      name: siteConfig.brandName,
-      url: siteConfig.url,
-    },
+    provider: { "@id": SCHEMA_IDS.business },
     areaServed: {
       "@type": "City",
       name: input.areaServed ?? siteConfig.region.city,
     },
+  };
+}
+
+export function buildLocationServiceJsonLd(
+  input: LocationServiceJsonLdInput
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Bridal & Occasion Mehndi Artistry",
+    name: `Mehndi Artist in ${input.locationName}, Varanasi`,
+    description: input.description,
+    url: buildCanonicalUrl(input.path),
+    provider: { "@id": SCHEMA_IDS.business },
+    areaServed: {
+      "@type": "Place",
+      name: `${input.locationName}, Varanasi, Uttar Pradesh, India`,
+    },
+  };
+}
+
+export function buildBlogListJsonLd(
+  posts: BlogListEntry[]
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: `The Kashi Mehndi Journal — ${siteConfig.brandName}`,
+    url: buildCanonicalUrl("/blog"),
+    inLanguage: siteConfig.language,
+    publisher: { "@id": SCHEMA_IDS.business },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: buildCanonicalUrl(post.path),
+      datePublished: post.publishedAt,
+      author: { "@id": SCHEMA_IDS.business },
+    })),
   };
 }
