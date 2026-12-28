@@ -42,6 +42,7 @@ export function buildOrganizationJsonLd(
     "@type": "Organization",
     name: siteConfig.brandName,
     url: siteConfig.url,
+    logo: buildCanonicalUrl("/images/brand/social-profile-512.png"),
     areaServed: {
       "@type": "City",
       name: siteConfig.region.city,
@@ -92,6 +93,7 @@ export function buildLocalBusinessJsonLd(
     "@type": "HealthAndBeautyBusiness",
     name: siteConfig.brandName,
     url: siteConfig.url,
+    logo: buildCanonicalUrl("/images/brand/social-profile-512.png"),
     address,
     areaServed: {
       "@type": "City",

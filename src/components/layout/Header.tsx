@@ -5,11 +5,11 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { Navigation } from "@/components/layout/Navigation";
 import {
   LotusDivider,
-  LotusLogoMark,
   WhatsAppIcon,
 } from "@/components/ornaments/HennaOrnament";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
@@ -122,13 +122,8 @@ export function Header() {
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <LotusLogoMark className="h-9 w-9" />
-                <span className="font-serif text-lg font-semibold leading-tight text-ivory-50">
-                  Mehndi Artist
-                  <span className="block text-sm font-normal text-gold-300">
-                    in Varanasi
-                  </span>
-                </span>
+                <BrandLogo variant="dark" className="h-[52px] w-auto" />
+                <span className="sr-only">Mehndi Artist in Varanasi</span>
               </div>
               <button
                 ref={closeButtonRef}
@@ -191,20 +186,22 @@ export function Header() {
       >
         <Container>
           <div className="flex h-16 items-center justify-between gap-3 lg:h-[78px]">
-            {/* Left: Royal lotus mark + stacked two-line serif wordmark matching reference */}
+            {/* Left: Official Approved Mehndi Artist in Varanasi Brand Logo */}
             <Link
               href="/"
-              className="group inline-flex shrink-0 items-center gap-2.5 focus-visible:rounded-md"
+              className="group inline-flex shrink-0 items-center py-1 focus-visible:rounded-md"
             >
-              <LotusLogoMark className="h-10 w-10 transition-transform duration-300 group-hover:scale-105 lg:h-11 lg:w-11" />
-              <span className="flex flex-col font-serif leading-[1.04] tracking-[-0.01em]">
-                <span className="text-[17px] font-bold text-maroon-800 lg:text-[20px]">
-                  Mehndi Artist
-                </span>
-                <span className="text-[15.5px] font-semibold italic text-[#9B6A1F] lg:text-[18px]">
-                  in Varanasi
-                </span>
-              </span>
+              <BrandLogo
+                variant="mobile"
+                priority
+                className="h-[52px] w-auto sm:hidden"
+              />
+              <BrandLogo
+                variant="light"
+                priority
+                className="hidden h-[58px] w-auto transition-transform duration-300 group-hover:scale-[1.03] sm:block lg:h-[66px]"
+              />
+              <span className="sr-only">Mehndi Artist in Varanasi</span>
             </Link>
 
             {/* Center: Desktop pill/dropdown nav */}

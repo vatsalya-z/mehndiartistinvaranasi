@@ -3,9 +3,9 @@
 import { Calendar, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import {
   FiligreeCorner,
-  LotusLogoMark,
   WhatsAppIcon,
 } from "@/components/ornaments/HennaOrnament";
 import { businessContact, siteConfig } from "@/config/site";
@@ -98,7 +98,7 @@ export function ConsultationModal({
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <LotusLogoMark className="mx-auto h-14 w-14" />
+        <BrandLogo variant="light" className="mx-auto h-[84px] w-auto" />
         <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-700">
           {contextLabel}
         </p>

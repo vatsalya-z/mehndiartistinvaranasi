@@ -1,10 +1,10 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { MobileFooterAccordion } from "@/components/layout/MobileFooterAccordion";
 import {
   LotusDivider,
-  LotusLogoMark,
   WhatsAppIcon,
 } from "@/components/ornaments/HennaOrnament";
 import {
@@ -67,11 +67,9 @@ export function Footer() {
         <div className="hidden gap-10 lg:grid lg:grid-cols-12">
           {/* Brand introduction */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <LotusLogoMark className="h-11 w-11" />
-              <span className="font-serif text-2xl font-semibold leading-tight text-ivory-50">
-                {siteConfig.brandName}
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <BrandLogo variant="dark" className="h-[74px] w-auto" />
+              <span className="sr-only">{siteConfig.brandName}</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory-100/80">
               Bridal, wedding, festive, and custom mehndi artistry crafted with
@@ -122,11 +120,9 @@ export function Footer() {
 
         {/* Mobile/Tablet brand header + expandable footer groups (< lg) */}
         <div className="lg:hidden">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <LotusLogoMark className="h-10 w-10" />
-            <span className="font-serif text-xl font-semibold leading-tight text-ivory-50">
-              {siteConfig.brandName}
-            </span>
+          <Link href="/" className="inline-flex items-center">
+            <BrandLogo variant="dark" className="h-[64px] w-auto" />
+            <span className="sr-only">{siteConfig.brandName}</span>
           </Link>
           <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-ivory-100/80">
             Bridal, wedding, festive, and custom mehndi artistry crafted with
