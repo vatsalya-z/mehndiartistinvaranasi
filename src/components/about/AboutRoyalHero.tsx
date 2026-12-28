@@ -1,16 +1,25 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, Calendar, Flower2, Landmark, Leaf } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { MouseEvent } from "react";
+import { useRef, type MouseEvent } from "react";
 import {
   HeadlineGoldFlourishSvg,
   KashiSkylineSketchSvg,
 } from "@/components/about/AboutRoyalOrnaments";
 import { Container } from "@/components/layout/Container";
-import { MiniLotusCrest } from "@/components/ornaments/HennaOrnament";
+import {
+  LotusDivider,
+  MiniLotusCrest,
+} from "@/components/ornaments/HennaOrnament";
 import { BreadcrumbNavigation } from "@/components/services/BreadcrumbNavigation";
 import { usePrefersReducedMotion } from "@/lib/motion/hooks";
 
@@ -21,26 +30,33 @@ const CRAFT_PILL_ITEMS = [
 ] as const;
 
 const ROYAL_KASHI_HERO_SRC = "/images/about/royal-kashi-editorial-hero.jpg";
+const ROYAL_KASHI_MOBILE_HERO_SRC = "/images/about/royal-kashi-mobile-hero.jpg";
 
 /**
  * Royal Kashi Editorial About Page Hero.
- * Pairs a text-free ultra-HD photorealistic right-side bridal heritage scene
- * (Mughal arch, sunset Varanasi ghats, hanging brass lantern, henna bowl, diya,
- * rose petals, Banarasi silk drapes) with crisp real HTML typography, breadcrumb,
- * CTAs, frosted craft bar, left editorial rail, Kashi skyline line sketch, and
- * restrained 3D parallax + ambient candlelight warmth.
+ * - Desktop (`lg+`): 100% preserved widescreen photorealistic Royal Kashi scene.
+ * - Mobile & Tablet (`< lg`): Dedicated full-bleed portrait editorial composition
+ *   matching the approved mobile reference with curved burgundy-gold transition wave.
  */
 export function AboutRoyalHero() {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const mobileSectionRef = useRef<HTMLDivElement>(null);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 85, damping: 24 });
   const smoothY = useSpring(pointerY, { stiffness: 85, damping: 24 });
 
-  // Restrained editorial parallax (subtle depth without disturbing layout)
+  // Restrained desktop mouse parallax
   const sceneX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
   const sceneY = useTransform(smoothY, [-0.5, 0.5], [-4, 4]);
+
+  // Restrained mobile scroll parallax
+  const { scrollYProgress } = useScroll({
+    target: mobileSectionRef,
+    offset: ["start start", "end start"],
+  });
+  const mobileImgY = useTransform(scrollYProgress, [0, 1], [0, 26]);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     if (prefersReducedMotion) return;
@@ -59,9 +75,9 @@ export function AboutRoyalHero() {
       aria-labelledby="about-hero-heading"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative isolate overflow-hidden border-b border-gold-500/35 bg-[#FAF1E4] pb-0 pt-6 sm:pt-9 lg:flex lg:min-h-[555px] lg:items-center lg:py-8 xl:min-h-[595px] xl:py-9"
+      className="relative isolate overflow-hidden border-b border-gold-500/35 bg-[#FAF1E4] lg:flex lg:min-h-[555px] lg:items-center lg:py-8 xl:min-h-[595px] xl:py-9"
     >
-      {/* DESKTOP (lg+): Full-bleed text-free photorealistic Royal Kashi visual with gentle parallax */}
+      {/* ===================== DESKTOP (lg+): 100% UNTOUCHED ===================== */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.02 }}
         animate={{ opacity: 1, scale: 1.015 }}
@@ -79,7 +95,6 @@ export function AboutRoyalHero() {
           className="object-cover object-right"
         />
 
-        {/* Subtle warm ivory gradient protecting left copy legibility without obscuring lantern/arch */}
         <div
           aria-hidden="true"
           className="absolute inset-y-0 left-0 w-[44%]"
@@ -89,7 +104,6 @@ export function AboutRoyalHero() {
           }}
         />
 
-        {/* Ultra-subtle breathing warm glow over lantern & diya candlelight */}
         {!prefersReducedMotion ? (
           <>
             <motion.div
@@ -116,7 +130,6 @@ export function AboutRoyalHero() {
         ) : null}
       </motion.div>
 
-      {/* Left Vertical Editorial Diamond Rail (desktop) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-[130px] left-5 top-6 z-[6] hidden w-4 flex-col items-center gap-2.5 lg:flex xl:left-7"
@@ -129,36 +142,35 @@ export function AboutRoyalHero() {
         <span className="h-12 w-px bg-gradient-to-b from-[#C49A55]/55 to-transparent" />
       </div>
 
-      {/* Delicate bottom-left Kashi temple & ghats line-art sketch (desktop) */}
       <KashiSkylineSketchSvg className="pointer-events-none absolute bottom-0 left-0 z-[5] hidden w-[235px] opacity-65 lg:block xl:w-[285px]" />
 
-      {/* LEFT Spacious Live HTML Editorial Typography & Controls */}
-      <Container className="relative z-10 lg:pl-14 xl:pl-20">
+      {/* Desktop Left Editorial Column */}
+      <Container className="relative z-10 hidden lg:block lg:pl-14 xl:pl-20">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="min-w-0 max-w-[540px] lg:max-w-[465px] lg:pb-3 xl:max-w-[520px]"
+          className="min-w-0 max-w-[465px] pb-3 xl:max-w-[520px]"
         >
           <BreadcrumbNavigation
             items={[{ label: "Home", href: "/" }, { label: "About" }]}
-            className="mb-3 sm:mb-4"
+            className="mb-4"
           />
 
           <div className="flex items-center gap-2.5">
             <MiniLotusCrest className="h-4 w-7 shrink-0 text-[#B88B4A]" />
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#8E6624] sm:text-[11.5px]">
+            <span className="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-[#8E6624]">
               The Kashi Atelier &middot; Varanasi
             </span>
             <span
               aria-hidden="true"
-              className="hidden h-px w-16 bg-gradient-to-r from-[#C49A55]/85 to-transparent sm:inline-block"
+              className="inline-block h-px w-16 bg-gradient-to-r from-[#C49A55]/85 to-transparent"
             />
           </div>
 
           <h1
             id="about-hero-heading"
-            className="mt-2.5 font-serif tracking-[-0.02em] sm:mt-3"
+            className="mt-3 font-serif tracking-[-0.02em]"
           >
             <span className="block text-[clamp(2.15rem,4.1vw,3.55rem)] font-bold leading-[1.01] text-[#580E1B]">
               Rooted in Kashi.
@@ -168,63 +180,61 @@ export function AboutRoyalHero() {
             </span>
             <span className="mt-0.5 flex items-end gap-3 text-[clamp(2.1rem,4vw,3.5rem)] font-bold italic leading-[1.02] text-[#580E1B]">
               <span>Brides.</span>
-              <HeadlineGoldFlourishSvg className="mb-1.5 hidden h-5 w-32 shrink-0 sm:block lg:w-44" />
+              <HeadlineGoldFlourishSvg className="mb-1.5 h-5 w-44 shrink-0" />
             </span>
           </h1>
 
-          <p className="mt-3.5 max-w-[490px] text-[14px] leading-[1.64] text-[#3F2B23] sm:mt-4 sm:text-[14.5px]">
+          <p className="mt-4 max-w-[490px] text-[14.5px] leading-[1.64] text-[#3F2B23]">
             Inspired by the heritage warmth of Indian weddings and
             Varanasi&apos;s timeless artistic traditions, we compose bridal,
             wedding, engagement, and festive mehndi with calm precision and
             effortless symmetry.
           </p>
 
-          <p className="mt-2.5 max-w-[490px] text-[13.5px] leading-[1.62] text-[#5C4438] sm:text-[14px]">
+          <p className="mt-2.5 max-w-[490px] text-[14px] leading-[1.62] text-[#5C4438]">
             Instead of exaggerated promises or invented numbers, our focus stays
             grounded in honest consultations, skin-conscious preparation, and
             motifs harmonized to your Banarasi ensemble.
           </p>
 
-          {/* Dual Sculpted CTAs (preserving exact existing routes) */}
-          <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3.5">
+          <div className="mt-5 flex flex-wrap items-center gap-3.5">
             <Link
               href="/book-bridal-mehndi"
-              className="group inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#6C1826] to-[#4E0E19] px-4 py-2 text-[12.5px] font-medium text-white shadow-[0_12px_24px_-8px_rgba(94,21,32,0.5)] ring-1 ring-[#C9A263]/80 ring-offset-2 ring-offset-[#FAF1E4] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#7A1C2C] hover:to-[#59111D] sm:min-h-[46px] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-[14px]"
+              className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#6C1826] to-[#4E0E19] px-6 py-2.5 text-[14px] font-medium text-white shadow-[0_12px_24px_-8px_rgba(94,21,32,0.5)] ring-1 ring-[#C9A263]/80 ring-offset-2 ring-offset-[#FAF1E4] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#7A1C2C] hover:to-[#59111D]"
             >
-              <Calendar className="h-3.5 w-3.5 text-gold-300 sm:h-4 sm:w-4" aria-hidden="true" />
+              <Calendar className="h-4 w-4 text-gold-300" aria-hidden="true" />
               <span>Book Bridal Mehndi</span>
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-4 sm:w-4"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>
 
             <Link
               href="/services"
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border-[1.25px] border-[#C69E60] bg-[#FFFBF4]/92 px-4 py-2 text-[12.5px] font-medium text-[#3A241C] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F3E5CE] sm:min-h-[46px] sm:px-6 sm:py-2.5 sm:text-[14px]"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[1.25px] border-[#C69E60] bg-[#FFFBF4]/92 px-6 py-2.5 text-[14px] font-medium text-[#3A241C] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F3E5CE]"
             >
               <span>Explore 10 Services</span>
             </Link>
           </div>
 
-          {/* Frosted 3-Column Editorial Craft Highlights Bar */}
           <div
             aria-label="Studio craft highlights"
-            className="mt-4 grid grid-cols-3 divide-x divide-gold-500/30 rounded-2xl border border-[#DFC7A2] bg-[#FFFBF4]/90 px-2 py-2.5 shadow-[0_10px_24px_-14px_rgba(92,62,28,0.18)] backdrop-blur-xs sm:mt-5 sm:max-w-[485px] sm:px-3"
+            className="mt-5 grid max-w-[485px] grid-cols-3 divide-x divide-gold-500/30 rounded-2xl border border-[#DFC7A2] bg-[#FFFBF4]/90 px-3 py-2.5 shadow-[0_10px_24px_-14px_rgba(92,62,28,0.18)] backdrop-blur-xs"
           >
             {CRAFT_PILL_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={`${item.labelTop}-${item.labelBottom}`}
-                  className="flex flex-col items-center justify-center gap-1.5 px-1.5 text-center sm:flex-row sm:gap-2.5 sm:px-2.5 sm:text-left"
+                  className="flex items-center justify-center gap-2.5 px-2.5 text-left"
                 >
                   <Icon
-                    className="h-4 w-4 shrink-0 text-[#9E7129] sm:h-[18px] sm:w-[18px]"
+                    className="h-[18px] w-[18px] shrink-0 text-[#9E7129]"
                     strokeWidth={1.7}
                     aria-hidden="true"
                   />
-                  <span className="text-[10.5px] font-medium leading-[1.25] text-[#432E27] sm:text-[12px]">
+                  <span className="text-[12px] font-medium leading-[1.25] text-[#432E27]">
                     <span className="block">{item.labelTop}</span>
                     <span className="block">{item.labelBottom}</span>
                   </span>
@@ -235,30 +245,165 @@ export function AboutRoyalHero() {
         </motion.div>
       </Container>
 
-      {/* MOBILE & TABLET (< lg): Edge-to-edge photorealistic Royal Kashi visual band */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-[2] mt-3 w-full lg:hidden"
+      {/* ===================== MOBILE & TABLET (< lg): ROYAL KASHI EDITORIAL REFERENCE ===================== */}
+      <div
+        ref={mobileSectionRef}
+        className="relative isolate min-h-[590px] overflow-hidden bg-[#FAF1E4] pb-14 pt-5 sm:min-h-[640px] sm:pb-16 sm:pt-7 lg:hidden"
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/8.8]">
+        {/* Full-bleed Portrait Photorealistic Visual Layer with Cinematic Reveal & Scroll Parallax */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          style={prefersReducedMotion ? undefined : { y: mobileImgY }}
+          className="pointer-events-none absolute inset-0 z-[1]"
+        >
           <Image
-            src={ROYAL_KASHI_HERO_SRC}
-            alt="Carved Mughal arch framing sunset Varanasi ghats, royal bridal mehndi hands, hanging antique brass lantern, brass henna powder bowl, glowing diya, rose petals, and Banarasi silk drapes"
+            src={ROYAL_KASHI_MOBILE_HERO_SRC}
+            alt="Carved Mughal arch framing sunset Varanasi ghats, royal bridal mehndi hand, hanging brass lantern, henna powder bowl, crimson hibiscus flower, and Banarasi silk drape"
             fill
             priority
             quality={95}
             sizes="100vw"
-            className="object-cover object-[90%_center]"
+            className="object-cover object-[76%_bottom] sm:object-[88%_bottom]"
           />
-          {/* Soft top cream feather dissolving seamlessly from the typography area */}
+
+          {/* Soft seamless ivory contrast veil protecting left editorial column */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#FAF1E4] via-[#FAF1E4]/60 to-transparent"
+            className="absolute inset-y-0 left-0 w-[68%] sm:w-[58%]"
+            style={{
+              background:
+                "linear-gradient(90deg, #FAF1E4 0%, #FAF1E4 68%, rgba(250, 241, 228, 0.88) 82%, transparent 100%)",
+            }}
           />
+        </motion.div>
+
+        {/* Left Live HTML Typography & Controls */}
+        <div className="relative z-10 max-w-[57%] pl-4 pr-0 min-[390px]:max-w-[57%] sm:max-w-[52%] sm:pl-6">
+          <BreadcrumbNavigation
+            items={[{ label: "Home", href: "/" }, { label: "About" }]}
+            className="mb-3.5 text-[11px]"
+          />
+
+          <div className="flex items-center gap-1.5">
+            <MiniLotusCrest className="h-3 w-5 shrink-0 text-[#B88B4A] sm:h-3.5 sm:w-6" />
+            <span className="whitespace-nowrap text-[7.5px] font-semibold uppercase tracking-[0.1em] text-[#8E6624] min-[390px]:text-[8.5px] sm:text-[10.5px] sm:tracking-[0.14em]">
+              The Kashi Atelier &middot; Varanasi
+            </span>
+          </div>
+
+          <motion.h1
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-2 font-serif tracking-[-0.02em]"
+          >
+            <span className="block text-[clamp(1.52rem,6.5vw,2.65rem)] font-bold leading-[1.03] text-[#580E1B]">
+              Rooted in Kashi.
+            </span>
+            <span className="mt-0.5 block text-[clamp(1.42rem,6vw,2.4rem)] font-medium italic leading-[1.04] text-[#9E7129]">
+              Crafted for
+            </span>
+            <span className="block text-[clamp(1.42rem,6vw,2.4rem)] font-medium italic leading-[1.04] text-[#9E7129]">
+              Timeless Brides.
+            </span>
+          </motion.h1>
+
+          <LotusDivider className="my-2 h-3.5 w-28 text-gold-500/80 sm:w-40" />
+
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[11.5px] leading-[1.52] text-[#3F2B23] min-[390px]:text-[12px] sm:text-[14px]"
+          >
+            Inspired by the heritage warmth of Indian weddings and
+            Varanasi&apos;s timeless artistic traditions, we compose bridal,
+            wedding, engagement, and festive mehndi with calm precision and
+            effortless symmetry.
+          </motion.p>
+
+          {/* Stacked Sculpted CTAs preserving exact destinations */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 flex max-w-[196px] flex-col gap-2.5 min-[390px]:max-w-[208px] sm:max-w-[250px]"
+          >
+            <Link
+              href="/book-bridal-mehndi"
+              className="maroon-pill-gradient inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full border border-[#D8B574]/80 px-3.5 py-2 text-[11.5px] font-semibold text-white shadow-[0_10px_22px_-8px_rgba(94,21,32,0.5)] min-[390px]:text-[12px]"
+            >
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-gold-300" aria-hidden="true" />
+              <span>Book Bridal Mehndi</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </Link>
+
+            <Link
+              href="/services"
+              className="inline-flex min-h-[40px] w-full items-center justify-center rounded-full border-[1.25px] border-[#C69E60] bg-[#FFFBF4]/92 px-3.5 py-2 text-[11.5px] font-semibold text-[#3A241C] shadow-xs min-[390px]:text-[12px]"
+            >
+              Explore 10 Services
+            </Link>
+          </motion.div>
         </div>
-      </motion.div>
+
+        {/* Lower-Left Frosted Craft Highlights Bar (clear of bottom-right henna bowl) */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          aria-label="Studio craft highlights"
+          className="relative z-10 ml-4 mt-5 grid max-w-[238px] grid-cols-3 divide-x divide-gold-500/30 rounded-2xl border border-[#DFC7A2] bg-[#FFFBF4]/92 px-1 py-2.5 shadow-[0_12px_26px_-14px_rgba(63,11,23,0.22)] backdrop-blur-xs min-[390px]:max-w-[260px] sm:ml-6 sm:max-w-[330px]"
+        >
+          {CRAFT_PILL_ITEMS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={`mob-${item.labelTop}-${item.labelBottom}`}
+                className="flex flex-col items-center justify-start gap-1 px-1 text-center"
+              >
+                <Icon
+                  className="h-4 w-4 shrink-0 text-[#9E7129]"
+                  strokeWidth={1.65}
+                  aria-hidden="true"
+                />
+                <span className="text-[9px] font-semibold leading-[1.22] text-[#432E27] min-[390px]:text-[9.5px] sm:text-[10.5px]">
+                  <span className="block">{item.labelTop}</span>
+                  <span className="block">{item.labelBottom}</span>
+                </span>
+              </div>
+            );
+          })}
+        </motion.div>
+
+        {/* Seamless Curved Deep Burgundy & Champagne-Gold Transition Wave into Section 3 */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 430 56"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-12 w-full"
+        >
+          <defs>
+            <linearGradient id="about-mob-hero-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#6B1323" />
+              <stop offset="50%" stopColor="#420813" />
+              <stop offset="100%" stopColor="#6B1323" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 4 Q108 54 215 44 Q322 34 430 4 L430 56 L0 56 Z"
+            fill="url(#about-mob-hero-wave)"
+          />
+          <path
+            d="M0 4 Q108 54 215 44 Q322 34 430 4"
+            fill="none"
+            stroke="#D9B166"
+            strokeWidth="2.2"
+          />
+        </svg>
+      </div>
     </section>
   );
 }
