@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" fill="none">
+  <defs>
+    <radialGradient id="bg-mandala" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="100%" stop-color="#EFE5D1"/>
+    </radialGradient>
+    <linearGradient id="gold-mandala" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C6A2E"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#6B182C"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg-mandala)"/>
+  <rect x="44" y="44" width="512" height="662" rx="14" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/>
+  <rect x="60" y="60" width="480" height="630" rx="8" stroke="#3B0A16" stroke-width="0.7" opacity="0.22"/>
+  <g transform="translate(300 375)" stroke="url(#gold-mandala)" stroke-width="1.4">
+    <circle r="175" stroke-dasharray="3 7" opacity="0.65"/>
+    <circle r="142" opacity="0.5"/>
+    <circle r="98" opacity="0.7"/>
+    <circle r="54" opacity="0.8"/>
+    <circle r="16" fill="#3B0A16" fill-opacity="0.14"/>
+    <g opacity="0.85">
+      <path d="M0 -142L24 -98L0 -54L-24 -98Z"/>
+      <path d="M0 142L24 98L0 54L-24 98Z"/>
+      <path d="M-142 0L-98 24L-54 0L-98 -24Z"/>
+      <path d="M142 0L98 24L54 0L98 -24Z"/>
+    </g>
+    <g transform="rotate(45)" opacity="0.6">
+      <path d="M0 -142L18 -98L0 -54L-18 -98Z"/>
+      <path d="M0 142L18 98L0 54L-18 98Z"/>
+      <path d="M-142 0L-98 18L-54 0L-98 -18Z"/>
+      <path d="M142 0L98 18L54 0L98 -18Z"/>
+    </g>
+  </g>
+</svg>

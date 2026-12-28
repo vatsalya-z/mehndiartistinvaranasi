@@ -1,0 +1,213 @@
+"use client";
+
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Container } from "@/components/layout/Container";
+import { Navigation } from "@/components/layout/Navigation";
+import {
+  LotusDivider,
+  LotusLogoMark,
+  WhatsAppIcon,
+} from "@/components/ornaments/HennaOrnament";
+import { useConsultation } from "@/components/providers/ConsultationProvider";
+import { primaryNav } from "@/config/navigation";
+import { trackEvent } from "@/lib/analytics/ga4";
+import { cn } from "@/lib/cn";
+
+export function Header() {
+  const { openConsultation } = useConsultation();
+  const [scrolled, setScrolled] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const triggerEl = triggerRef.current;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setDrawerOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab" || !drawerRef.current) return;
+      const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      triggerEl?.focus();
+    };
+  }, [drawerOpen]);
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-[40] w-full transition-all duration-300",
+        scrolled
+          ? "border-b border-gold-500/35 bg-ivory-50/95 shadow-[0_8px_24px_-16px_rgba(63,11,23,0.28)] backdrop-blur-md"
+          : "border-b border-gold-500/15 bg-ivory-50/88 backdrop-blur-sm"
+      )}
+    >
+      <Container>
+        <div className="flex h-16 items-center justify-between gap-3 lg:h-[78px]">
+          {/* Left: Royal lotus mark + stacked two-line serif wordmark matching reference */}
+          <Link
+            href="/"
+            className="group inline-flex shrink-0 items-center gap-2.5 focus-visible:rounded-md"
+          >
+            <LotusLogoMark className="h-9 w-12 transition-transform duration-300 group-hover:scale-105 lg:h-10 lg:w-14" />
+            <span className="flex flex-col font-serif text-[17px] font-bold leading-[1.04] tracking-[-0.01em] text-maroon-800 lg:text-[20px]">
+              <span>Mehndi Artist</span>
+              <span>in Varanasi</span>
+            </span>
+          </Link>
+
+          {/* Center: Desktop pill/dropdown nav */}
+          <div className="hidden items-center lg:flex">
+            <Navigation items={primaryNav} ariaLabel="Main navigation" />
+          </div>
+
+          {/* Right: Gold-bordered maroon WhatsApp booking pill */}
+          <div className="hidden shrink-0 items-center lg:flex">
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent("whatsapp_click", {
+                  service_category: "General Enquiry",
+                  source_location: "desktop_header",
+                });
+                openConsultation("Book on WhatsApp");
+              }}
+              className="gold-bevel-frame group rounded-full p-[1.5px] shadow-[0_8px_20px_-8px_rgba(63,11,23,0.45)] transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <span className="maroon-pill-gradient inline-flex items-center gap-2.5 rounded-full px-5 py-2 text-[13px] font-semibold tracking-[0.01em] text-white">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-whatsapp text-white shadow-xs">
+                  <WhatsAppIcon className="h-3.5 w-3.5" />
+                </span>
+                <span>Book on WhatsApp</span>
+              </span>
+            </button>
+          </div>
+
+          {/* Mobile: Crisp maroon hamburger trigger */}
+          <button
+            ref={triggerRef}
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={drawerOpen}
+            aria-controls="mobile-nav-drawer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-maroon-800 transition-colors hover:bg-maroon-100/60 lg:hidden"
+          >
+            <Menu className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
+          </button>
+        </div>
+      </Container>
+
+      {/* Mobile slide-in luxury maroon drawer */}
+      {drawerOpen ? (
+        <div className="fixed inset-0 z-[50] lg:hidden">
+          <div
+            aria-hidden="true"
+            onClick={() => setDrawerOpen(false)}
+            className="fixed inset-0 bg-maroon-950/65 backdrop-blur-xs"
+          />
+          <div
+            id="mobile-nav-drawer"
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile site navigation"
+            className="bg-maroon-radial fixed inset-y-0 right-0 z-[60] flex w-[min(86vw,21.5rem)] flex-col overflow-y-auto border-l-2 border-gold-400/50 p-6 text-ivory-50 shadow-[var(--shadow-maroon-panel)]"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <LotusLogoMark className="h-8 w-11" />
+                <span className="font-serif text-lg font-semibold leading-tight text-ivory-50">
+                  Mehndi Artist
+                  <span className="block text-sm font-normal text-gold-300">
+                    in Varanasi
+                  </span>
+                </span>
+              </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-300/40 text-gold-300 transition-colors hover:bg-white/10"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <LotusDivider className="my-4 h-5 w-full text-gold-400/70" />
+
+            <Navigation
+              items={primaryNav}
+              orientation="vertical"
+              tone="maroon"
+              ariaLabel="Mobile navigation"
+              onNavigate={() => setDrawerOpen(false)}
+              className="flex-1"
+            />
+
+            <div className="mt-6 border-t border-gold-300/25 pt-5">
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent("whatsapp_click", {
+                    service_category: "General Enquiry",
+                    source_location: "mobile_drawer",
+                  });
+                  setDrawerOpen(false);
+                  openConsultation("Book on WhatsApp");
+                }}
+                className="gold-bevel-frame w-full rounded-full p-[1.5px]"
+              >
+                <span className="maroon-pill-gradient flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-whatsapp text-white">
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                  </span>
+                  <span>Book on WhatsApp</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </header>
+  );
+}

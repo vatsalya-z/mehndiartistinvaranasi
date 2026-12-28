@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" fill="none">
+  <defs>
+    <radialGradient id="bg-bridal" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#4F1020"/>
+      <stop offset="100%" stop-color="#26060D"/>
+    </radialGradient>
+    <linearGradient id="gold-bridal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5CFA0"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#8C6A2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg-bridal)"/>
+  <path d="M84 686V316C84 196.7 180.7 100 300 100C419.3 100 516 196.7 516 316V686H84Z" stroke="url(#gold-bridal)" stroke-width="1.5" opacity="0.8"/>
+  <path d="M108 662V316C108 210 194 124 300 124C406 124 492 210 492 316V662H108Z" stroke="url(#gold-bridal)" stroke-width="0.9" stroke-dasharray="6 6" opacity="0.55"/>
+  <g transform="translate(300 350)" stroke="url(#gold-bridal)" stroke-width="1.2">
+    <circle r="118" opacity="0.35"/>
+    <circle r="84" opacity="0.55"/>
+    <circle r="48" opacity="0.7"/>
+    <circle r="14" fill="#C5A059" fill-opacity="0.25"/>
+    <path d="M0 -118C22 -84 22 -52 0 -48C-22 -52 -22 -84 0 -118Z"/>
+    <path d="M0 118C22 84 22 52 0 48C-22 52 -22 84 0 118Z"/>
+    <path d="M-118 0C-84 -22 -52 -22 -48 0C-52 22 -84 22 -118 0Z"/>
+    <path d="M118 0C84 -22 52 -22 48 0C52 22 84 22 118 0Z"/>
+    <path d="M-83 -83C-44 -74 -26 -52 -34 -34C-52 -26 -74 -44 -83 -83Z" opacity="0.8"/>
+    <path d="M83 -83C44 -74 26 -52 34 -34C52 -26 74 -44 83 -83Z" opacity="0.8"/>
+    <path d="M-83 83C-44 74 -26 52 -34 34C-52 26 -74 44 -83 83Z" opacity="0.8"/>
+    <path d="M83 83C44 74 26 52 34 34C52 26 74 44 83 83Z" opacity="0.8"/>
+  </g>
+  <line x1="170" y1="548" x2="430" y2="548" stroke="url(#gold-bridal)" stroke-width="1" opacity="0.5"/>
+  <path d="M300 538L310 548L300 558L290 548Z" fill="#C5A059" opacity="0.8"/>
+</svg>

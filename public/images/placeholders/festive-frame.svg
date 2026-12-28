@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" fill="none">
+  <defs>
+    <radialGradient id="bg-festive" cx="50%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#F7F0DF"/>
+      <stop offset="100%" stop-color="#E2D3B8"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg-festive)"/>
+  <path d="M96 672V270C96 168 188 92 300 92C412 92 504 168 504 270V672H96Z" stroke="#6B182C" stroke-width="1.4" opacity="0.55"/>
+  <g transform="translate(300 350)" stroke="#3B0A16" stroke-width="1.2" opacity="0.75">
+    <path d="M0 -130C34 -70 34 -20 0 0C-34 -20 -34 -70 0 -130Z" fill="#C5A059" fill-opacity="0.24"/>
+    <path d="M0 -130C34 -70 34 -20 0 0C-34 -20 -34 -70 0 -130Z" transform="rotate(60)" fill="#C5A059" fill-opacity="0.16"/>
+    <path d="M0 -130C34 -70 34 -20 0 0C-34 -20 -34 -70 0 -130Z" transform="rotate(120)" fill="#C5A059" fill-opacity="0.16"/>
+    <path d="M0 -130C34 -70 34 -20 0 0C-34 -20 -34 -70 0 -130Z" transform="rotate(180)" fill="#C5A059" fill-opacity="0.24"/>
+    <path d="M0 -130C34 -70 34 -20 0 0C-34 -20 -34 -70 0 -130Z" transform="rotate(240)" fill="#C5A059" fill-opacity="0.16"/>
+    <path d="M0 -130C34 -70 34 -20 0 0C-34 -20 -34 -70 0 -130Z" transform="rotate(300)" fill="#C5A059" fill-opacity="0.16"/>
+    <circle r="22" fill="#3B0A16" fill-opacity="0.15"/>
+    <circle r="158" stroke="#8C6A2E" stroke-dasharray="4 8" opacity="0.55"/>
+  </g>
+  <path d="M180 572C240 538 360 538 420 572" stroke="#8C6A2E" stroke-width="1.2" opacity="0.65"/>
+  <path d="M300 546L308 556L300 566L292 556Z" fill="#6B182C" opacity="0.75"/>
+</svg>

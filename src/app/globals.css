@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Phase 2 Approved Maroon Palette */
+  --color-maroon-950: #29060e;
+  --color-maroon-900: #3f0b17;
+  --color-maroon-800: #651421;
+  --color-maroon-700: #7a1b2b;
+  --color-maroon-600: #912639;
+  --color-maroon-100: #f6e7e9;
+
+  /* Phase 2 Approved Gold Palette */
+  --color-gold-700: #8e6624;
+  --color-gold-600: #ad8239;
+  --color-gold-500: #c49a55;
+  --color-gold-400: #d8b574;
+  --color-gold-300: #e5c78e;
+  --color-gold-100: #f9f0dd;
+
+  /* Phase 2 Approved Warm Ivory & Cream Palette */
+  --color-ivory-50: #fff7eb;
+  --color-ivory-100: #f7ebdd;
+  --color-ivory-200: #eedcc7;
+  --color-ivory-300: #dfc8ac;
+
+  /* Phase 2 Approved Ink Neutrals */
+  --color-ink-900: #33231e;
+  --color-ink-700: #58443c;
+  --color-ink-500: #806c60;
+
+  /* WhatsApp brand accent (strictly for WhatsApp icon/button badge) */
+  --color-whatsapp: #25d366;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant-garamond), Georgia, Cambria, serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-ivory-card: 0 12px 32px -14px rgba(63, 11, 23, 0.22);
+  --shadow-ivory-card-hover: 0 20px 44px -14px rgba(63, 11, 23, 0.34);
+  --shadow-maroon-panel: 0 18px 46px -16px rgba(41, 6, 14, 0.55);
+  --shadow-gold-glow: 0 0 28px -6px rgba(196, 154, 85, 0.42);
+
+  /* Radii */
+  --radius-luxury: 1.125rem;
+  --radius-arch: 999px 999px 0.75rem 0.75rem;
+
+  /* Easings */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+:root {
+  --color-maroon-950: #29060e;
+  --color-maroon-900: #3f0b17;
+  --color-maroon-800: #651421;
+  --color-maroon-700: #7a1b2b;
+  --color-maroon-600: #912639;
+  --color-maroon-100: #f6e7e9;
+
+  --color-gold-700: #8e6624;
+  --color-gold-600: #ad8239;
+  --color-gold-500: #c49a55;
+  --color-gold-400: #d8b574;
+  --color-gold-300: #e5c78e;
+  --color-gold-100: #f9f0dd;
+
+  --color-ivory-50: #fff7eb;
+  --color-ivory-100: #f7ebdd;
+  --color-ivory-200: #eedcc7;
+  --color-ivory-300: #dfc8ac;
+
+  --color-ink-900: #33231e;
+  --color-ink-700: #58443c;
+  --color-ink-500: #806c60;
+
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory-50);
+    color: var(--color-ink-900);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: var(--color-maroon-800);
+    color: var(--color-gold-300);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Luxury metallic & bridal surface utilities matching the approved visual reference */
+.hero-editorial-cream {
+  background:
+    radial-gradient(ellipse 58% 72% at 22% 40%, #fffaf2 0%, rgba(249, 239, 224, 0.92) 55%, transparent 100%),
+    linear-gradient(108deg, #f8efe2 0%, #f5e8d6 45%, #efe0ca 100%);
+}
+
+.mask-jharokha-frame {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 34%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 58%
+  );
+  mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 34%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 58%
+  );
+}
+
+.mask-hero-photo-blend {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 5%,
+    rgba(0, 0, 0, 0.85) 11%,
+    black 18%,
+    black 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 5%,
+    rgba(0, 0, 0, 0.85) 11%,
+    black 18%,
+    black 100%
+  );
+}
+
+.mask-hero-photo-mobile {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 10%,
+    rgba(0, 0, 0, 0.85) 22%,
+    black 34%,
+    black 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 10%,
+    rgba(0, 0, 0, 0.85) 22%,
+    black 34%,
+    black 100%
+  );
+}
+
+.hero-ivory-glow {
+  background:
+    radial-gradient(ellipse 60% 70% at 24% 38%, #fffbf3 0%, rgba(255, 247, 235, 0.86) 52%, transparent 100%),
+    radial-gradient(ellipse 55% 65% at 72% 45%, rgba(229, 199, 142, 0.36) 0%, transparent 72%),
+    linear-gradient(180deg, #fff5e7 0%, #f8ebd9 62%, #f4e2cc 100%);
+}
+
+/* Concept B — Sunlit architectural gallery wall & fluted-glass arch refraction */
+.hero-golden-hour-bg {
+  background:
+    radial-gradient(ellipse 56% 72% at 28% 40%, #fffdf8 0%, rgba(255, 247, 235, 0.92) 52%, transparent 100%),
+    linear-gradient(108deg, #f3e4cf 0%, #faf0e2 38%, #f4e6d2 100%);
+}
+
+.gallery-golden-hour-bg {
+  background:
+    radial-gradient(ellipse 54% 62% at 50% 42%, #fffdfa 0%, rgba(255, 247, 235, 0.96) 55%, rgba(244, 231, 213, 0.98) 100%),
+    linear-gradient(180deg, #fff7eb 0%, #f8ecdc 68%, #efe0cb 100%);
+}
+
+.fluted-glass-panel {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 250, 238, 0.68) 0px,
+      rgba(255, 250, 238, 0.68) 4px,
+      rgba(218, 192, 150, 0.36) 5px,
+      rgba(190, 160, 114, 0.28) 7px,
+      rgba(255, 249, 235, 0.56) 9px,
+      rgba(240, 224, 198, 0.34) 11px
+    ),
+    linear-gradient(
+      175deg,
+      #f2e3cb 0%,
+      #ead6b5 36%,
+      #f6ead4 66%,
+      #e1c69c 100%
+    );
+}
+
+.bg-ivory-radial {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(229, 199, 142, 0.2), transparent 46%),
+    radial-gradient(circle at 86% 82%, rgba(101, 20, 33, 0.06), transparent 50%),
+    linear-gradient(180deg, #fff7eb 0%, #f7ebdd 100%);
+}
+
+.bg-maroon-radial {
+  background:
+    radial-gradient(circle at 18% 10%, rgba(196, 154, 85, 0.16), transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(122, 27, 43, 0.42), transparent 54%),
+    linear-gradient(155deg, #651421 0%, #3f0b17 65%, #29060e 100%);
+}
+
+.maroon-pill-gradient {
+  background: linear-gradient(180deg, #741928 0%, #58101c 55%, #3f0b17 100%);
+}
+
+.gold-bevel-frame {
+  background: linear-gradient(145deg, #f3dca6 0%, #c49a55 48%, #8e6624 100%);
+}
+
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(196, 154, 85, 0.85) 50%,
+    transparent 100%
+  );
+}
+
+.gold-hairline-left {
+  background: linear-gradient(
+    90deg,
+    rgba(196, 154, 85, 0) 0%,
+    rgba(196, 154, 85, 0.85) 100%
+  );
+}
+
+.gold-hairline-right {
+  background: linear-gradient(
+    90deg,
+    rgba(196, 154, 85, 0.85) 0%,
+    rgba(196, 154, 85, 0) 100%
+  );
+}
+
+/* Soft edge feathers for seamless photographic blending into warm ivory */
+.mask-fade-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 14%, rgba(0, 0, 0, 0.92) 30%, black 48%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 14%, rgba(0, 0, 0, 0.92) 30%, black 48%, black 100%);
+}
+
+.mask-fade-right-desktop {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@media (min-width: 1024px) {
+  .mask-fade-right-desktop {
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.35) 16%, rgba(0, 0, 0, 0.85) 36%, black 60%, black 100%);
+    mask-image: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.35) 16%, rgba(0, 0, 0, 0.85) 36%, black 60%, black 100%);
+  }
+}
+
+.mask-fade-horizon {
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 55% 60%, black 22%, rgba(0, 0, 0, 0.45) 56%, transparent 88%);
+  mask-image: radial-gradient(ellipse 68% 72% at 55% 60%, black 22%, rgba(0, 0, 0, 0.45) 56%, transparent 88%);
+}
+
+/* Subtle luxury ornament & rose petal float animations */
+@keyframes ornament-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
+  }
+}
+
+@keyframes mandala-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes petal-sway-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-14deg);
+  }
+  50% {
+    transform: translate3d(10px, -14px, 0) rotate(8deg);
+  }
+}
+
+@keyframes petal-sway-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+  50% {
+    transform: translate3d(-12px, 12px, 0) rotate(-10deg);
+  }
+}
+
+@keyframes diya-flicker {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.06, 0.94) translateY(-1px);
+    opacity: 1;
+  }
+}
+
+.animate-ornament-drift {
+  animation: ornament-drift 9s var(--ease-gentle) infinite;
+}
+
+.animate-mandala-slow {
+  animation: mandala-spin-slow 72s linear infinite;
+}
+
+.animate-petal-a {
+  animation: petal-sway-a 7.5s var(--ease-gentle) infinite;
+}
+
+.animate-petal-b {
+  animation: petal-sway-b 8.5s var(--ease-gentle) infinite;
+}
+
+.animate-diya-flicker {
+  transform-origin: center bottom;
+  animation: diya-flicker 2.8s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal touch carousels on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
