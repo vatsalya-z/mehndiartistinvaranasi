@@ -68,7 +68,7 @@ export function Footer() {
           {/* Brand introduction */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
-              <LotusLogoMark className="h-10 w-14" />
+              <LotusLogoMark className="h-11 w-11" />
               <span className="font-serif text-2xl font-semibold leading-tight text-ivory-50">
                 {siteConfig.brandName}
               </span>
@@ -123,7 +123,7 @@ export function Footer() {
         {/* Mobile/Tablet brand header + expandable footer groups (< lg) */}
         <div className="lg:hidden">
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <LotusLogoMark className="h-9 w-12" />
+            <LotusLogoMark className="h-10 w-10" />
             <span className="font-serif text-xl font-semibold leading-tight text-ivory-50">
               {siteConfig.brandName}
             </span>

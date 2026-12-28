@@ -5,86 +5,110 @@ interface OrnamentProps {
 }
 
 /**
- * Multi-petal royal lotus brand mark matching the approved visual reference.
- * Original hand-authored SVG — never AI-generated.
+ * Bespoke Kashi Bridal Mehndi brand emblem — an open bridal mehndi hand with
+ * filled henna fingertip caps, central 8-petal lotus palm mandala, wrist bangle
+ * cuff, and a delicate mehndi cone framed inside a deep burgundy & champagne-gold
+ * Mughal ogee arch medallion. Original hand-authored vector artwork.
  */
 export function LotusLogoMark({ className }: OrnamentProps) {
   return (
     <svg
-      viewBox="0 0 64 46"
+      viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
       className={cn("shrink-0", className)}
     >
       <defs>
-        <linearGradient id="lotus-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#E5C78E" />
-          <stop offset="50%" stopColor="#C49A55" />
+        <linearGradient id="kashi-logo-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#F6DF9F" />
+          <stop offset="50%" stopColor="#C99A45" />
           <stop offset="100%" stopColor="#8E6624" />
         </linearGradient>
+        <radialGradient id="kashi-logo-burgundy" cx="50%" cy="38%" r="65%">
+          <stop offset="0%" stopColor="#6E1226" />
+          <stop offset="60%" stopColor="#4A0716" />
+          <stop offset="100%" stopColor="#2E040D" />
+        </radialGradient>
       </defs>
-      {/* Center tall petal */}
+
+      {/* Top crown finial bead */}
+      <circle cx="32" cy="2.9" r="1.6" fill="url(#kashi-logo-gold)" />
+
+      {/* Outer Kashi Mughal ogee arch medallion */}
       <path
-        d="M32 4C37 12 39 24 32 34C25 24 27 12 32 4Z"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="2.1"
+        d="M32 5.4 C35.5 11.2 41 14 47 15.8 C53.2 17.6 56.5 23.8 56.5 31.8 V45.8 C56.5 53.6 46.2 59.2 32 60.4 C17.8 59.2 7.5 53.6 7.5 45.8 V31.8 C7.5 23.8 10.8 17.6 17 15.8 C23 14 28.5 11.2 32 5.4 Z"
+        fill="url(#kashi-logo-burgundy)"
+        stroke="url(#kashi-logo-gold)"
+        strokeWidth="2.2"
         strokeLinejoin="round"
-        fill="#FFF7EB"
-        fillOpacity="0.45"
       />
+
+      {/* Inset parallel delicate gold hairline */}
       <path
-        d="M32 10V31"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="1.2"
+        d="M32 9 C35 13.8 39.8 16.2 45.2 17.9 C50.4 19.5 53.2 24.7 53.2 31.8 V45.2 C53.2 51.3 44.5 56 32 57.1 C19.5 56 10.8 51.3 10.8 45.2 V31.8 C10.8 24.7 13.6 19.5 18.8 17.9 C24.2 16.2 29 13.8 32 9 Z"
+        stroke="#E5C78E"
+        strokeWidth="0.75"
+        strokeLinejoin="round"
+        opacity="0.72"
+      />
+
+      {/* Open Bridal Mehndi Hand silhouette (centered gracefully inside arch) */}
+      <path
+        d="M23.6 48.2 C22.9 44.6 21.1 41.2 17.2 36.2 C15.8 34.4 16.1 32.1 17.8 31.4 C19.2 30.8 20.8 31.8 22.1 34.2 L23.5 36.4 L22.2 23.4 C22 21.5 23.2 20.2 24.6 20.2 C26 20.2 26.9 21.4 27.1 23.2 L28.1 31.5 L28.5 18.8 C28.6 16.9 29.8 15.8 31.1 15.8 C32.5 15.8 33.6 16.9 33.6 18.8 L33.7 31.4 L35.2 21.2 C35.5 19.4 36.8 18.6 38.1 18.8 C39.4 19 40.2 20.3 39.9 22.1 L38 33.8 L41.2 26.8 C41.9 25.3 43.3 24.8 44.4 25.4 C45.5 26 45.8 27.4 45 29.1 C42.4 34.7 41.1 39.5 39.7 43.5 C38.8 45.9 37.9 47.4 37.2 48.2 Z"
+        fill="#C49A55"
+        fillOpacity="0.16"
+        stroke="#F6DF9F"
+        strokeWidth="1.45"
         strokeLinecap="round"
-        opacity="0.7"
-      />
-      {/* Inner left & right petals */}
-      <path
-        d="M20 11C26 14 31 23 31 35C22 33 17 22 20 11Z"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="2"
         strokeLinejoin="round"
       />
+
+      {/* Filled gold henna fingertip caps for instant bridal mehndi recognition */}
+      <path d="M16.5 34.1 C15.8 32.7 16.4 31.5 17.8 31.4 C19 31.3 19.9 32.2 20.2 33.1 L17.9 34.8 Z" fill="#F6DF9F" />
+      <path d="M22.2 23.5 C22.1 21.5 23.2 20.2 24.6 20.2 C26 20.2 26.9 21.3 27.1 23.1 L22.2 23.5 Z" fill="#F6DF9F" />
+      <path d="M28.5 19 C28.6 17 29.8 15.8 31.1 15.8 C32.5 15.8 33.5 16.9 33.6 18.9 L28.5 19 Z" fill="#F6DF9F" />
+      <path d="M35.1 21.5 C35.5 19.5 36.8 18.6 38.1 18.8 C39.3 19 40.1 20.2 39.9 22 L35.1 21.5 Z" fill="#F6DF9F" />
+      <path d="M41.2 27.1 C41.9 25.4 43.2 24.8 44.4 25.4 C45.4 25.9 45.7 27.2 45 28.8 L41.2 27.1 Z" fill="#F6DF9F" />
+
+      {/* Central 8-petal palm lotus mandala */}
+      <g transform="translate(31.2 39.2)">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+          <path
+            key={deg}
+            transform={`rotate(${deg})`}
+            d="M0 -1.6 C1.4 -3.1 1.3 -4.9 0 -5.9 C-1.3 -4.9 -1.4 -3.1 0 -1.6 Z"
+            fill="#F6DF9F"
+            fillOpacity="0.88"
+          />
+        ))}
+        <circle r="2.2" fill="#4A0716" stroke="#F6DF9F" strokeWidth="0.9" />
+        <circle r="0.85" fill="#F6DF9F" />
+      </g>
+
+      {/* Bridal wrist bangle cuff with 3 pearl dots */}
       <path
-        d="M44 11C38 14 33 23 33 35C42 33 47 22 44 11Z"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      {/* Mid left & right petals */}
-      <path
-        d="M9 21C18 19 26 24 30 36C19 37 11 31 9 21Z"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="1.9"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M55 21C46 19 38 24 34 36C45 37 53 31 55 21Z"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="1.9"
-        strokeLinejoin="round"
-      />
-      {/* Outer cradling petals */}
-      <path
-        d="M4 33C13 30 22 32 30 38C18 41 9 39 4 33Z"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M60 33C51 30 42 32 34 38C46 41 55 39 60 33Z"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-      {/* Golden base arc */}
-      <path
-        d="M14 40C22 43 42 43 50 40"
-        stroke="url(#lotus-gold-grad)"
-        strokeWidth="1.8"
+        d="M22.8 48.2 H38.2 M23.3 50.6 H37.7 M24.2 52.8 H36.8"
+        stroke="url(#kashi-logo-gold)"
+        strokeWidth="1.25"
         strokeLinecap="round"
       />
+      <circle cx="27.3" cy="51.7" r="0.7" fill="#F6DF9F" />
+      <circle cx="30.5" cy="51.7" r="0.7" fill="#F6DF9F" />
+      <circle cx="33.7" cy="51.7" r="0.7" fill="#F6DF9F" />
+
+      {/* Subtle tapered mehndi cone accent at lower-right side */}
+      <g transform="translate(46.2 42.6) rotate(32)">
+        <path
+          d="M0 -6.4 L2.6 5.4 C1.5 6.2 -1.5 6.2 -2.6 5.4 Z"
+          fill="#C99A45"
+          fillOpacity="0.32"
+          stroke="#F6DF9F"
+          strokeWidth="1.05"
+          strokeLinejoin="round"
+        />
+        <path d="M-1.5 1.8 H1.5 M-1.9 3.9 H1.9" stroke="#F6DF9F" strokeWidth="0.65" />
+        <circle cx="0" cy="-8.2" r="0.95" fill="#F6DF9F" />
+      </g>
     </svg>
   );
 }

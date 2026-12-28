@@ -122,7 +122,7 @@ export function Header() {
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <LotusLogoMark className="h-8 w-11" />
+                <LotusLogoMark className="h-9 w-9" />
                 <span className="font-serif text-lg font-semibold leading-tight text-ivory-50">
                   Mehndi Artist
                   <span className="block text-sm font-normal text-gold-300">
@@ -196,10 +196,14 @@ export function Header() {
               href="/"
               className="group inline-flex shrink-0 items-center gap-2.5 focus-visible:rounded-md"
             >
-              <LotusLogoMark className="h-9 w-12 transition-transform duration-300 group-hover:scale-105 lg:h-10 lg:w-14" />
-              <span className="flex flex-col font-serif text-[17px] font-bold leading-[1.04] tracking-[-0.01em] text-maroon-800 lg:text-[20px]">
-                <span>Mehndi Artist</span>
-                <span>in Varanasi</span>
+              <LotusLogoMark className="h-10 w-10 transition-transform duration-300 group-hover:scale-105 lg:h-11 lg:w-11" />
+              <span className="flex flex-col font-serif leading-[1.04] tracking-[-0.01em]">
+                <span className="text-[17px] font-bold text-maroon-800 lg:text-[20px]">
+                  Mehndi Artist
+                </span>
+                <span className="text-[15.5px] font-semibold italic text-[#9B6A1F] lg:text-[18px]">
+                  in Varanasi
+                </span>
               </span>
             </Link>
 

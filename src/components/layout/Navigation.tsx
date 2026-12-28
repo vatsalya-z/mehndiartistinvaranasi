@@ -138,7 +138,7 @@ export function Navigation({
 
   return (
     <nav ref={navRef} aria-label={ariaLabel} className={className}>
-      <ul className="flex items-center gap-1.5 xl:gap-3">
+      <ul className="flex items-center gap-1 xl:gap-2.5">
         {items.map((item) => {
           const href = resolveNavHref(item);
           const isServiceItem = item.href === "/services";
@@ -146,10 +146,18 @@ export function Navigation({
           const isServiceSubRoute =
             isServiceItem &&
             (pathname === "/services" || pathname.startsWith("/services/"));
+          const isAreasSubRoute =
+            isAreasItem &&
+            (pathname === "/areas-we-serve" || pathname.startsWith("/areas-we-serve/"));
+          const isBlogSubRoute =
+            item.href === "/blog" &&
+            (pathname === "/blog" || pathname.startsWith("/blog/"));
           const isActive =
             (item.href === "/" && pathname === "/") ||
             (item.href !== "/" && pathname === item.href) ||
-            Boolean(isServiceSubRoute);
+            Boolean(isServiceSubRoute) ||
+            Boolean(isAreasSubRoute) ||
+            Boolean(isBlogSubRoute);
           const hasDropdown = Boolean(item.dropdown && item.dropdown.length > 0);
           const isOpen = openMenu === item.label;
 
@@ -210,7 +218,7 @@ export function Navigation({
                   <Link
                     href={href}
                     onClick={() => setOpenMenu(null)}
-                    className="group relative inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[13.5px] font-medium text-ink-900 transition-colors hover:text-maroon-800 xl:px-3.5"
+                    className="group relative inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-[13.5px] font-medium text-ink-900 transition-colors hover:text-maroon-800 xl:px-3"
                   >
                     <span className="whitespace-nowrap">{item.label}</span>
                     {hasDropdown ? (
@@ -432,7 +440,7 @@ export function Navigation({
                 {hasDropdown && isAreasItem && isOpen ? (
                   <div
                     style={{ perspective: "1000px" }}
-                    className="absolute right-0 top-full z-50 w-[400px] pt-2.5"
+                    className="absolute right-0 top-full z-50 w-[440px] pt-2.5"
                   >
                     <motion.div
                       role="region"
@@ -462,24 +470,33 @@ export function Navigation({
                     >
                       <div className="rounded-[14.5px] bg-gradient-to-br from-[#FFFDF9] to-[#F5E7D2] p-3 backdrop-blur-md">
                         <ul className="grid grid-cols-2 gap-1.5">
-                          {item.dropdown!.map((sub) => (
-                            <li key={sub.label}>
-                              <Link
-                                href={sub.href}
-                                onClick={() => setOpenMenu(null)}
-                                className="block rounded-xl border border-transparent px-3 py-2 transition-all hover:border-gold-500/45 hover:bg-ivory-50/95"
+                          {item.dropdown!.map((sub) => {
+                            const isOverview = sub.href === "/areas-we-serve";
+                            return (
+                              <li
+                                key={sub.label}
+                                className={cn(
+                                  isOverview &&
+                                    "col-span-2 mb-1 border-b border-gold-500/25 pb-2"
+                                )}
                               >
-                                <span className="block text-[13px] font-semibold text-maroon-900">
-                                  {sub.label}
-                                </span>
-                                {sub.description ? (
-                                  <span className="mt-0.5 block text-[10.5px] text-ink-500">
-                                    {sub.description}
+                                <Link
+                                  href={sub.href}
+                                  onClick={() => setOpenMenu(null)}
+                                  className="block rounded-xl border border-transparent px-3 py-2 transition-all hover:border-gold-500/45 hover:bg-ivory-50/95"
+                                >
+                                  <span className="block text-[13px] font-semibold text-maroon-900">
+                                    {sub.label}
                                   </span>
-                                ) : null}
-                              </Link>
-                            </li>
-                          ))}
+                                  {sub.description ? (
+                                    <span className="mt-0.5 block text-[10.5px] text-ink-500">
+                                      {sub.description}
+                                    </span>
+                                  ) : null}
+                                </Link>
+                              </li>
+                            );
+                          })}
                         </ul>
                       </div>
                     </motion.div>

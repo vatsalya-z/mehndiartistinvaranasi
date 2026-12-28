@@ -179,10 +179,10 @@ export function EditorialMasonryGrid({
   return (
     <div
       className={cn(
-        "grid gap-4",
+        "grid gap-2.5 sm:gap-4",
         useEditorialBento
-          ? "grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(6,84px)] xl:grid-rows-[repeat(6,94px)]"
-          : "grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          ? "grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(6,84px)] xl:grid-rows-[repeat(6,94px)]"
+          : "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       )}
     >
       {items.map((item, idx) => {
@@ -199,10 +199,10 @@ export function EditorialMasonryGrid({
               ease: [0.22, 1, 0.36, 1],
             }}
             className={cn(
-              "group relative overflow-hidden rounded-2xl border-[1.5px] border-[#DFC291] bg-ivory-100 shadow-[0_12px_26px_-14px_rgba(63,11,23,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C99A45] hover:shadow-[0_20px_38px_-14px_rgba(63,11,23,0.3)]",
+              "group relative overflow-hidden rounded-xl border-[1.5px] border-[#DFC291] bg-ivory-100 shadow-[0_12px_26px_-14px_rgba(63,11,23,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C99A45] hover:shadow-[0_20px_38px_-14px_rgba(63,11,23,0.3)] sm:rounded-2xl",
               useEditorialBento
-                ? cn("aspect-[4/3.2] lg:aspect-auto lg:h-full", bentoClass)
-                : "aspect-[4/3.2]"
+                ? cn("aspect-[4/4.2] sm:aspect-[4/3.2] lg:aspect-auto lg:h-full", bentoClass)
+                : "aspect-[4/4.2] sm:aspect-[4/3.2]"
             )}
           >
             <button
@@ -219,7 +219,7 @@ export function EditorialMasonryGrid({
                 loading={idx < 4 ? undefined : "lazy"}
                 placeholder="blur"
                 blurDataURL={BLUR_DATA_URL}
-                sizes="(max-width: 479px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                sizes="(max-width: 1023px) 50vw, 25vw"
                 style={{ objectPosition: item.objectPosition ?? "center" }}
                 className="object-cover transition-transform duration-500 ease-[var(--ease-luxury)] group-hover:scale-[1.04]"
               />
@@ -231,16 +231,16 @@ export function EditorialMasonryGrid({
               />
 
               {/* Bottom-Left Deep Burgundy Category Pill */}
-              <span className="absolute bottom-3 left-3 max-w-[68%] truncate rounded-full border border-[#DFB565]/60 bg-[#4B0818]/92 px-3 py-1 text-[11px] font-medium tracking-[0.02em] text-ivory-50 shadow-xs backdrop-blur-xs">
+              <span className="absolute bottom-2 left-2 max-w-[calc(100%-3rem)] truncate rounded-full border border-[#DFB565]/60 bg-[#4B0818]/92 px-2 py-0.5 text-[10px] font-medium tracking-[0.01em] text-ivory-50 shadow-xs backdrop-blur-xs sm:bottom-3 sm:left-3 sm:max-w-[68%] sm:px-3 sm:py-1 sm:text-[11px] sm:tracking-[0.02em]">
                 {item.categoryLabel}
               </span>
 
               {/* Bottom-Right Zoom Control Badge */}
               <span
                 aria-hidden="true"
-                className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DFB565]/75 bg-[#3B0613]/85 text-ivory-50 shadow-xs backdrop-blur-xs transition-transform duration-200 group-hover:scale-108 group-hover:bg-[#650D22]"
+                className="absolute bottom-2 right-2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#DFB565]/75 bg-[#3B0613]/85 text-ivory-50 shadow-xs backdrop-blur-xs transition-transform duration-200 group-hover:scale-108 group-hover:bg-[#650D22] sm:bottom-2.5 sm:right-2.5 sm:h-8 sm:w-8"
               >
-                <ZoomIn className="h-4 w-4" />
+                <ZoomIn className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </span>
             </button>
 
@@ -253,11 +253,11 @@ export function EditorialMasonryGrid({
                 e.stopPropagation();
                 onToggleSave(item.id);
               }}
-              className="absolute right-2.5 top-2.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DFB565]/70 bg-[#3B0613]/72 text-ivory-50 backdrop-blur-xs transition-all duration-200 hover:scale-108 hover:bg-[#650D22]"
+              className="absolute right-2 top-2 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#DFB565]/70 bg-[#3B0613]/72 text-ivory-50 backdrop-blur-xs transition-all duration-200 hover:scale-108 hover:bg-[#650D22] sm:right-2.5 sm:top-2.5 sm:h-8 sm:w-8"
             >
               <Heart
                 className={cn(
-                  "h-4 w-4 transition-colors",
+                  "h-3.5 w-3.5 transition-colors sm:h-4 sm:w-4",
                   isSaved ? "fill-[#E8C073] text-[#E8C073]" : "text-ivory-50"
                 )}
                 aria-hidden="true"

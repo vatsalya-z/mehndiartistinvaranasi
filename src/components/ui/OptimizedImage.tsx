@@ -51,7 +51,7 @@ export function OptimizedImage({
         sizes={sizes ?? IMAGE_SIZES[sizesPreset]}
         priority={priority}
         loading={priority ? undefined : "lazy"}
-        unoptimized={svgAsset}
+        unoptimized={svgAsset || undefined}
         placeholder={svgAsset ? "empty" : "blur"}
         blurDataURL={svgAsset ? undefined : BLUR_DATA_URL}
         style={{ objectPosition }}

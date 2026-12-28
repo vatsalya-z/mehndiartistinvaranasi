@@ -50,15 +50,20 @@ export const primaryNav: NavItem[] = [
     href: "/areas-we-serve",
     status: "published",
     dropdown: [
-      { label: "All Varanasi Areas", href: "/areas-we-serve", description: "Full neighborhood directory" },
-      { label: "Varanasi", href: "/areas-we-serve#varanasi" },
-      { label: "Lanka & Assi", href: "/areas-we-serve#lanka" },
-      { label: "Bhelupur & Sigra", href: "/areas-we-serve#bhelupur" },
-      { label: "Mahmoorganj & Cantt", href: "/areas-we-serve#mahmoorganj" },
-      { label: "Durgakund", href: "/areas-we-serve#durgakund" },
-      { label: "Sarnath & Ramnagar", href: "/areas-we-serve#sarnath" },
+      { label: "All Varanasi Areas", href: "/areas-we-serve", description: "Browse all 10 Varanasi localities" },
+      { label: "Varanasi", href: "/areas-we-serve/varanasi" },
+      { label: "Lanka", href: "/areas-we-serve/lanka" },
+      { label: "Assi", href: "/areas-we-serve/assi" },
+      { label: "Bhelupur", href: "/areas-we-serve/bhelupur" },
+      { label: "Sigra", href: "/areas-we-serve/sigra" },
+      { label: "Mahmoorganj", href: "/areas-we-serve/mahmoorganj" },
+      { label: "Cantt (Cantonment)", href: "/areas-we-serve/cantt" },
+      { label: "Durgakund", href: "/areas-we-serve/durgakund" },
+      { label: "Sarnath", href: "/areas-we-serve/sarnath" },
+      { label: "Ramnagar", href: "/areas-we-serve/ramnagar" },
     ],
   },
+  { label: "Blog", href: "/blog", status: "published" },
   { label: "Contact", href: "/contact", status: "published" },
 ];
 
@@ -69,7 +74,9 @@ export const footerQuickLinks: NavItem[] = [
   { label: "Book Bridal Mehndi", href: "/book-bridal-mehndi", status: "published" },
   { label: "Wedding Enquiry", href: "/wedding-enquiry", status: "published" },
   { label: "Gallery", href: "/gallery", status: "published" },
+  { label: "Blog", href: "/blog", status: "published" },
   { label: "FAQs", href: "/faqs", status: "published" },
+  { label: "Blog", href: "/blog", status: "published" },
   { label: "Contact", href: "/contact", status: "published" },
 ];
 
@@ -81,8 +88,10 @@ export const footerPopularServices: NavItem[] = [
 ];
 
 export const footerServiceAreas: NavItem[] = [
-  { label: "Varanasi", href: "/areas-we-serve", status: "published" },
-  { label: "Sarnath", href: "/areas-we-serve#sarnath", status: "published" },
-  { label: "Ramnagar", href: "/areas-we-serve#ramnagar", status: "published" },
-  { label: "Lanka & Nearby Areas", href: "/areas-we-serve#lanka", status: "published" },
+  { label: "Varanasi", href: "/areas-we-serve/varanasi", status: "published" },
+  { label: "Lanka", href: "/areas-we-serve/lanka", status: "published" },
+  { label: "Sigra", href: "/areas-we-serve/sigra", status: "published" },
+  { label: "Sarnath", href: "/areas-we-serve/sarnath", status: "published" },
+  { label: "Ramnagar", href: "/areas-we-serve/ramnagar", status: "published" },
+  { label: "All 10 Areas", href: "/areas-we-serve", status: "published" },
 ];

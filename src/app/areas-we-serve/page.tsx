@@ -13,7 +13,7 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbNavigation } from "@/components/services/BreadcrumbNavigation";
 import { WhatsAppBookingButton } from "@/components/services/WhatsAppBookingButton";
-import { locationBlueprints } from "@/config/locations";
+import { locationsData } from "@/data/locations";
 import { mediaAssets } from "@/config/media";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -136,49 +136,57 @@ export default function AreasWeServePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {locationBlueprints.map((location, idx) => (
+            {locationsData.map((location, idx) => (
               <Reveal key={location.slug} delay={(idx % 3) * 0.06}>
                 <article
                   id={location.slug}
-                  className="scroll-mt-24 h-full rounded-2xl border border-gold-500/45 bg-gradient-to-b from-[#fffbf3] to-[#f7ebdd] p-6 shadow-[var(--shadow-ivory-card)]"
+                  className="group scroll-mt-24 flex h-full flex-col justify-between rounded-2xl border border-gold-500/45 bg-gradient-to-b from-[#fffbf3] to-[#f7ebdd] p-6 shadow-[var(--shadow-ivory-card)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/80"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2 text-maroon-800">
-                      <MapPin className="h-5 w-5 shrink-0 text-gold-700" aria-hidden="true" />
-                      <h3 className="font-serif text-2xl font-bold leading-tight">
-                        {location.name}
-                      </h3>
-                    </div>
-                    <span className="rounded-full border border-gold-500/45 bg-ivory-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-700">
-                      {location.tier === "primary" ? "Hub" : "Locality"}
-                    </span>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                    {location.targetIntent}.
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {location.localContext.distinctLandmarks.map((landmark) => (
-                      <span
-                        key={landmark}
-                        className="rounded-full border border-maroon-800/15 bg-ivory-50 px-2.5 py-1 text-[11px] font-medium text-ink-900"
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <Link
+                        href={location.path}
+                        className="flex items-center gap-2 text-maroon-800 transition-colors hover:text-gold-700"
                       >
-                        {landmark}
+                        <MapPin className="h-5 w-5 shrink-0 text-gold-700" aria-hidden="true" />
+                        <h3 className="font-serif text-2xl font-bold leading-tight">
+                          {location.name}
+                        </h3>
+                      </Link>
+                      <span className="shrink-0 rounded-full border border-gold-500/45 bg-ivory-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-700">
+                        {location.tier === "primary" ? "Hub" : "Locality"}
                       </span>
-                    ))}
+                    </div>
+
+                    <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                      {location.heroSubtitle}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {location.landmarks.slice(0, 3).map((landmark) => (
+                        <span
+                          key={landmark}
+                          className="rounded-full border border-maroon-800/15 bg-ivory-50 px-2.5 py-1 text-[11px] font-medium text-ink-900"
+                        >
+                          {landmark}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-gold-500/20 pt-3.5 text-xs">
-                    <span className="text-ink-500">
-                      {location.district}, UP
-                    </span>
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-gold-500/20 pt-3.5 text-xs">
+                    <Link
+                      href={location.path}
+                      className="inline-flex items-center gap-1 font-bold uppercase tracking-[0.12em] text-maroon-800 transition-colors hover:text-gold-700"
+                    >
+                      Explore Area
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </Link>
                     <Link
                       href={`/contact?area=${encodeURIComponent(location.name)}`}
-                      className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.12em] text-maroon-800 hover:text-gold-700"
+                      className="font-medium text-ink-600 underline-offset-4 transition-colors hover:text-maroon-800 hover:underline"
                     >
                       Enquire
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>
                 </article>

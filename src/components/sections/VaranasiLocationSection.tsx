@@ -9,6 +9,7 @@ import {
   RosePetalSvg,
 } from "@/components/ornaments/HennaOrnament";
 import { mediaAssets } from "@/config/media";
+import { locationsData } from "@/data/locations";
 
 /**
  * Varanasi riverfront architectural section matching the exact bottom band of
@@ -73,6 +74,21 @@ export function VaranasiLocationSection() {
             and Ramnagar. Exact availability and travel coordination are confirmed
             during booking.
           </p>
+
+          <div
+            aria-label="Browse Varanasi service locations"
+            className="mt-4 flex flex-wrap gap-2"
+          >
+            {locationsData.map((loc) => (
+              <Link
+                key={loc.slug}
+                href={loc.path}
+                className="inline-flex min-h-[32px] items-center rounded-full border border-gold-500/50 bg-ivory-50/90 px-3 py-1 text-xs font-medium text-maroon-900 shadow-xs transition-colors hover:border-maroon-800 hover:bg-maroon-800 hover:text-ivory-50"
+              >
+                {loc.shortName}
+              </Link>
+            ))}
+          </div>
 
           <div className="mt-6">
             <Link

@@ -98,7 +98,7 @@ export function ConsultationModal({
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <LotusLogoMark className="mx-auto h-10 w-14" />
+        <LotusLogoMark className="mx-auto h-14 w-14" />
         <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-700">
           {contextLabel}
         </p>

@@ -123,7 +123,7 @@ export function ServiceImageGallery({ service }: ServiceImageGalleryProps) {
                         alt={item.alt}
                         fill
                         loading="lazy"
-                        unoptimized={svg}
+                        unoptimized={svg || undefined}
                         sizes={
                           isLead
                             ? "(max-width: 1024px) 100vw, 50vw"
@@ -195,7 +195,7 @@ export function ServiceImageGallery({ service }: ServiceImageGalleryProps) {
                 src={activeItem.src}
                 alt={activeItem.alt}
                 fill
-                unoptimized={isSvgSource(activeItem.src)}
+                unoptimized={isSvgSource(activeItem.src) || undefined}
                 sizes="(max-width: 768px) 95vw, 680px"
                 className="object-contain"
               />

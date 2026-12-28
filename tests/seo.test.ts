@@ -7,7 +7,10 @@ import {
 import { businessContact, siteConfig } from "@/config/site";
 import { buildLocalBusinessJsonLd, serializeJsonLd } from "@/lib/seo/jsonld";
 import { buildCanonicalUrl, createPageMetadata } from "@/lib/seo/metadata";
-import { footerQuickLinks, primaryNav } from "@/config/navigation";
+import { footerQuickLinks, footerServiceAreas, primaryNav } from "@/config/navigation";
+import { blogPosts, getAllBlogSlugs } from "@/data/blog";
+import { getAllLocationSlugs, getLocationBySlug, locationsData } from "@/data/locations";
+import { getServiceBySlug } from "@/data/services";
 import { getPublishedRoutes } from "@/lib/seo/routes";
 
 describe("Canonical URL normalization", () => {
@@ -109,16 +112,23 @@ describe("Anti-doorway Varanasi locations", () => {
 });
 
 describe("Published routes registry (Multi-Page Architecture)", () => {
-  it("emits all 19 independent canonical routes and excludes /thank-you", () => {
+  it("emits all 36 independent canonical routes (including 10 locations & 7 blog routes) and excludes /thank-you", () => {
     const published = getPublishedRoutes();
     const paths = published.map((r) => r.path);
-    expect(published.length).toBe(19);
+    expect(published.length).toBe(36);
     expect(paths).toContain("/");
     expect(paths).toContain("/about");
     expect(paths).toContain("/services");
     expect(paths).toContain("/services/bridal-mehndi-design-varanasi");
     expect(paths).toContain("/gallery");
     expect(paths).toContain("/areas-we-serve");
+    for (const slug of getAllLocationSlugs()) {
+      expect(paths).toContain(`/areas-we-serve/${slug}`);
+    }
+    expect(paths).toContain("/blog");
+    for (const slug of getAllBlogSlugs()) {
+      expect(paths).toContain(`/blog/${slug}`);
+    }
     expect(paths).toContain("/contact");
     expect(paths).toContain("/book-bridal-mehndi");
     expect(paths).toContain("/wedding-enquiry");
@@ -126,10 +136,64 @@ describe("Published routes registry (Multi-Page Architecture)", () => {
     expect(paths).not.toContain("/thank-you");
   });
 
-  it("uses real independent routes (no hash-only links) in global header and footer", () => {
-    for (const item of [...primaryNav, ...footerQuickLinks]) {
+  it("includes /blog in primaryNav and footerQuickLinks", () => {
+    expect(primaryNav.some((item) => item.href === "/blog")).toBe(true);
+    expect(footerQuickLinks.some((item) => item.href === "/blog")).toBe(true);
+  });
+
+  it("ensures all 6 blog posts have unique metadata and valid service/location links", () => {
+    const slugs = new Set(blogPosts.map((p) => p.slug));
+    const titles = new Set(blogPosts.map((p) => p.seoTitle));
+    const descs = new Set(blogPosts.map((p) => p.metaDescription));
+
+    expect(blogPosts.length).toBe(6);
+    expect(slugs.size).toBe(6);
+    expect(titles.size).toBe(6);
+    expect(descs.size).toBe(6);
+
+    for (const post of blogPosts) {
+      expect(post.sections.length).toBeGreaterThanOrEqual(3);
+      for (const sSlug of post.relatedServiceSlugs) {
+        expect(getServiceBySlug(sSlug)).toBeDefined();
+      }
+      for (const lSlug of post.relatedLocationSlugs) {
+        expect(getLocationBySlug(lSlug)).toBeDefined();
+      }
+    }
+  });
+
+  it("uses real independent routes (no hash-only links) in global header, Areas dropdown, and footer", () => {
+    const areasNav = primaryNav.find((item) => item.href === "/areas-we-serve");
+    expect(areasNav?.dropdown?.length).toBe(11);
+    for (const item of [
+      ...primaryNav,
+      ...footerQuickLinks,
+      ...footerServiceAreas,
+      ...(areasNav?.dropdown ?? []),
+    ]) {
       expect(item.href.startsWith("/")).toBe(true);
       expect(item.href).not.toContain("#");
+    }
+  });
+
+  it("ensures all 10 location detail pages have unique metadata and valid cross-links", () => {
+    const slugs = new Set(locationsData.map((l) => l.slug));
+    const titles = new Set(locationsData.map((l) => l.seoTitle));
+    const descs = new Set(locationsData.map((l) => l.metaDescription));
+
+    expect(locationsData.length).toBe(10);
+    expect(slugs.size).toBe(10);
+    expect(titles.size).toBe(10);
+    expect(descs.size).toBe(10);
+
+    for (const loc of locationsData) {
+      expect(loc.faqs.length).toBeGreaterThanOrEqual(3);
+      for (const sSlug of loc.recommendedServiceSlugs) {
+        expect(getServiceBySlug(sSlug)).toBeDefined();
+      }
+      for (const nSlug of loc.nearbyLocationSlugs) {
+        expect(slugs.has(nSlug)).toBe(true);
+      }
     }
   });
 });
