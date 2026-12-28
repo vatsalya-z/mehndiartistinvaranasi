@@ -124,10 +124,10 @@ export const servicePages: ServicePageData[] = [
     heroSubtitle:
       "Detailed full-hand, arm, and foot bridal mehndi compositions planned around your wedding attire, rituals, and personal story.",
     heroImage: {
-      src: "/images/services/bridal/bridal-mehndi-hands-varanasi.jpg",
-      alt: "Illustrative close-up of Indian bridal mehndi hands paired with crimson lehenga and gold haath phool",
-      objectPosition: "center 40%",
-      creditLabel: "Illustrative · Unsplash License",
+      src: "/images/services/bridal/bridal-mehndi-hero-varanasi.jpg",
+      alt: "Indian bridal hands adorned with intricate traditional lotus and jaali mehndi resting above an engraved brass tray with organic henna powder, golden mehndi cone, fresh crimson rose, glowing antique brass lanterns, and sunset Varanasi ghats in the background",
+      objectPosition: "center center",
+      creditLabel: "Custom bridal mehndi hero photography",
     },
     introduction: {
       heading: "What Makes Bridal Mehndi Special for Varanasi Weddings?",
@@ -307,7 +307,7 @@ export const servicePages: ServicePageData[] = [
       "wedding-mehndi-varanasi",
       "engagement-mehndi-varanasi",
       "rajasthani-mehndi-design-varanasi",
-      "marwadi-mehndi-design-varanasi",
+      "arabic-mehndi-design-varanasi",
     ],
     whatsappMessage:
       "Namaste, I would like to enquire about Bridal Mehndi designs and date availability in Varanasi.",

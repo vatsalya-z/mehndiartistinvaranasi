@@ -1,44 +1,63 @@
 "use client";
 
-import { Expand, ImageOff, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import { Heart, ImageOff, Sparkles, ZoomIn } from "lucide-react";
 import Image from "next/image";
+import type { GalleryViewMode } from "@/components/gallery/CategoryFilterBar";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
 import {
   buildSimilarDesignMessage,
   type GalleryPortfolioItem,
 } from "@/data/gallery";
+import { cn } from "@/lib/cn";
 import { BLUR_DATA_URL } from "@/lib/media/image";
+import { usePrefersReducedMotion } from "@/lib/motion/hooks";
 
 interface EditorialMasonryGridProps {
   items: GalleryPortfolioItem[];
-  onOpenLightbox: (index: number, trigger: HTMLButtonElement) => void;
+  viewMode: GalleryViewMode;
+  savedIds: Set<string>;
+  verifiedOnly: boolean;
+  searchQuery: string;
+  onToggleSave: (id: string) => void;
+  onOpenLightbox: (localIndex: number, trigger: HTMLButtonElement) => void;
   onResetFilters: () => void;
 }
 
 export function EditorialMasonryGrid({
   items,
+  viewMode,
+  savedIds,
+  verifiedOnly,
+  searchQuery,
+  onToggleSave,
   onOpenLightbox,
   onResetFilters,
 }: EditorialMasonryGridProps) {
   const { openConsultation } = useConsultation();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto my-12 max-w-xl rounded-2xl border border-gold-500/50 bg-gradient-to-b from-[#fffbf3] to-[#f7ebdd] px-6 py-12 text-center shadow-[var(--shadow-ivory-card)] sm:px-10">
-        <ImageOff className="mx-auto h-9 w-9 text-gold-600" strokeWidth={1.6} aria-hidden="true" />
-        <h2 className="mt-4 font-serif text-2xl font-bold text-maroon-800">
-          No Matching Designs Yet
+      <div className="mx-auto my-10 max-w-xl rounded-2xl border border-[#DFC496] bg-gradient-to-b from-[#fffbf3] to-[#f7ebdd] px-6 py-12 text-center shadow-[0_14px_30px_-16px_rgba(63,11,23,0.18)] sm:px-10">
+        <ImageOff
+          className="mx-auto h-9 w-9 text-[#B88635]"
+          strokeWidth={1.6}
+          aria-hidden="true"
+        />
+        <h2 className="mt-4 font-serif text-2xl font-bold text-[#4A0D18]">
+          No Matching Designs Found
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          Verified studio-owned portfolio photographs have not been uploaded yet.
-          Switch back to all designs to browse our licensed illustrative
-          inspiration collection.
+        <p className="mt-2 text-sm leading-relaxed text-[#493326]">
+          {verifiedOnly
+            ? "Verified studio-owned portfolio photographs have not been uploaded yet. Turn off Verified Studio Only to browse our licensed illustrative inspiration collection."
+            : `No designs matched "${searchQuery.trim()}". Try clearing the search or choosing another category.`}
         </p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             type="button"
             onClick={onResetFilters}
-            className="maroon-pill-gradient inline-flex min-h-[44px] items-center justify-center rounded-full border border-gold-300/55 px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            className="maroon-pill-gradient inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#D4AF6D]/70 px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
             View All Designs
           </button>
@@ -50,9 +69,9 @@ export function EditorialMasonryGrid({
                 "Namaste, could you share recent bridal or festive mehndi photographs from your Varanasi work?"
               )
             }
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-gold-500/65 bg-ivory-50 px-6 py-2.5 text-sm font-semibold text-maroon-900 hover:bg-gold-100"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#C99A45]/75 bg-[#FFFBF4] px-6 py-2.5 text-sm font-semibold text-[#4A0D18] hover:bg-[#F5E9D7]"
           >
-            <Sparkles className="h-4 w-4 text-gold-700" aria-hidden="true" />
+            <Sparkles className="h-4 w-4 text-[#9E7129]" aria-hidden="true" />
             <span>Request Photos</span>
           </button>
         </div>
@@ -60,80 +79,197 @@ export function EditorialMasonryGrid({
     );
   }
 
-  return (
-    <div className="columns-1 gap-5 min-[420px]:columns-2 lg:columns-3">
-      {items.map((item, idx) => (
-        <figure
-          key={item.id}
-          className="mb-5 break-inside-avoid overflow-hidden rounded-2xl border border-gold-500/45 bg-ivory-50 shadow-[var(--shadow-ivory-card)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-400 hover:shadow-[var(--shadow-ivory-card-hover)]"
-        >
-          <button
-            type="button"
-            onClick={(e) => onOpenLightbox(idx, e.currentTarget)}
-            aria-label={`Open ${item.title} in fullscreen viewer`}
-            className="group relative block w-full overflow-hidden bg-ivory-200 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
-          >
-            <Image
-              src={item.image}
-              alt={item.alt}
-              width={item.width}
-              height={item.height}
-              priority={idx < 3}
-              loading={idx < 3 ? undefined : "lazy"}
-              placeholder="blur"
-              blurDataURL={BLUR_DATA_URL}
-              sizes="(max-width: 419px) 100vw, (max-width: 1023px) 50vw, 33vw"
-              style={{ objectPosition: item.objectPosition ?? "center" }}
-              className="h-auto w-full object-cover transition-transform duration-500 ease-[var(--ease-luxury)] group-hover:scale-[1.04]"
-            />
-
-            <span
-              aria-hidden="true"
-              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-300/70 bg-maroon-950/75 text-gold-300 opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+  /* ===================== EDITORIAL DETAIL LIST VIEW ===================== */
+  if (viewMode === "list") {
+    return (
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {items.map((item, idx) => {
+          const isSaved = savedIds.has(item.id);
+          return (
+            <motion.article
+              key={item.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+              className="group flex flex-col overflow-hidden rounded-2xl border-[1.5px] border-[#DFC291] bg-[#FFFDF9] shadow-[0_10px_24px_-14px_rgba(63,11,23,0.18)] transition-all hover:border-[#C99A45] sm:flex-row"
             >
-              <Expand className="h-4 w-4" />
-            </span>
-
-            <span className="absolute bottom-3 left-3 rounded-full border border-gold-300/50 bg-maroon-950/82 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-300 backdrop-blur-xs">
-              {item.portfolioVerified ? "Studio Portfolio" : "Illustrative"}
-            </span>
-          </button>
-
-          <figcaption className="p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-gold-700">
-                {item.categoryLabel}
-              </p>
-              <span className="text-[10px] font-medium text-ink-500">
-                {item.id}
-              </span>
-            </div>
-            <h2 className="mt-1 font-serif text-xl font-bold leading-snug text-maroon-900">
-              {item.title}
-            </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-ink-700 sm:text-[13px]">
-              {item.caption}
-            </p>
-            <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-gold-500/20 pt-3">
               <button
                 type="button"
-                onClick={() =>
-                  openConsultation(
-                    `Enquiry: ${item.title}`,
-                    buildSimilarDesignMessage(item)
-                  )
-                }
-                className="text-xs font-semibold uppercase tracking-[0.12em] text-maroon-800 transition-colors hover:text-gold-700"
+                onClick={(e) => onOpenLightbox(idx, e.currentTarget)}
+                aria-label={`Open ${item.title} in fullscreen viewer`}
+                className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-ivory-200 sm:aspect-auto sm:w-[190px]"
               >
-                Book Similar
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 200px"
+                  style={{ objectPosition: item.objectPosition ?? "center" }}
+                  className="object-cover transition-transform duration-500 ease-[var(--ease-luxury)] group-hover:scale-105"
+                />
               </button>
-              <span className="text-[10.5px] text-ink-500">
-                {item.portfolioVerified ? "Verified work" : "Licensed photo"}
+
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#4B0818] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ivory-50">
+                      {item.categoryLabel}
+                    </span>
+                    <button
+                      type="button"
+                      aria-pressed={isSaved}
+                      aria-label={isSaved ? `Remove ${item.title} from saved` : `Save ${item.title}`}
+                      onClick={() => onToggleSave(item.id)}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DFC496] bg-[#FFFBF4] text-[#650D22] transition-colors hover:bg-[#F5E9D7]"
+                    >
+                      <Heart
+                        className={cn("h-4 w-4", isSaved && "fill-[#650D22]")}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                  <h2 className="mt-2 font-serif text-xl font-bold leading-snug text-[#4A0D18]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#493326]">
+                    {item.caption}
+                  </p>
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#C99A45]/20 pt-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openConsultation(
+                        `Enquiry: ${item.title}`,
+                        buildSimilarDesignMessage(item)
+                      )
+                    }
+                    className="text-xs font-bold uppercase tracking-[0.12em] text-[#650D22] transition-colors hover:text-[#9E7129]"
+                  >
+                    Book Similar
+                  </button>
+                  <span className="text-[10.5px] text-[#6B5449]">
+                    {item.portfolioVerified ? "Verified studio work" : "Illustrative preview"}
+                  </span>
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
+    );
+  }
+
+  /* ===================== BALANCED 4-COLUMN EDITORIAL MASONRY WALL ===================== */
+  const useEditorialBento = items.length === 8;
+
+  // Exact 8-card Page 1 bento placements: each of the 4 columns sums to exactly 6 rows (zero gaps!)
+  const BENTO_SLOT_CLASSES: Record<string, string> = {
+    "MV-GAL-01": "lg:col-start-1 lg:row-start-1 lg:row-span-3",
+    "MV-GAL-02": "lg:col-start-1 lg:row-start-4 lg:row-span-3",
+    "MV-GAL-05": "lg:col-start-2 lg:row-start-1 lg:row-span-6",
+    "MV-GAL-03": "lg:col-start-3 lg:row-start-1 lg:row-span-2",
+    "MV-GAL-04": "lg:col-start-3 lg:row-start-3 lg:row-span-2",
+    "MV-GAL-06": "lg:col-start-3 lg:row-start-5 lg:row-span-2",
+    "MV-GAL-07": "lg:col-start-4 lg:row-start-1 lg:row-span-3",
+    "MV-GAL-08": "lg:col-start-4 lg:row-start-4 lg:row-span-3",
+  };
+
+  return (
+    <div
+      className={cn(
+        "grid gap-4",
+        useEditorialBento
+          ? "grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(6,84px)] xl:grid-rows-[repeat(6,94px)]"
+          : "grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      )}
+    >
+      {items.map((item, idx) => {
+        const isSaved = savedIds.has(item.id);
+        const bentoClass = useEditorialBento ? BENTO_SLOT_CLASSES[item.id] : undefined;
+        return (
+          <motion.figure
+            key={item.id}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.42,
+              delay: idx * 0.045,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={cn(
+              "group relative overflow-hidden rounded-2xl border-[1.5px] border-[#DFC291] bg-ivory-100 shadow-[0_12px_26px_-14px_rgba(63,11,23,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C99A45] hover:shadow-[0_20px_38px_-14px_rgba(63,11,23,0.3)]",
+              useEditorialBento
+                ? cn("aspect-[4/3.2] lg:aspect-auto lg:h-full", bentoClass)
+                : "aspect-[4/3.2]"
+            )}
+          >
+            <button
+              type="button"
+              onClick={(e) => onOpenLightbox(idx, e.currentTarget)}
+              aria-label={`Open ${item.title} in fullscreen viewer`}
+              className="relative block h-full w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C99A45]"
+            >
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                priority={idx < 4}
+                loading={idx < 4 ? undefined : "lazy"}
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
+                sizes="(max-width: 479px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                style={{ objectPosition: item.objectPosition ?? "center" }}
+                className="object-cover transition-transform duration-500 ease-[var(--ease-luxury)] group-hover:scale-[1.04]"
+              />
+
+              {/* Subtle bottom dark vignette so category pill reads crisply */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#24030B]/70 via-[#24030B]/25 to-transparent"
+              />
+
+              {/* Bottom-Left Deep Burgundy Category Pill */}
+              <span className="absolute bottom-3 left-3 max-w-[68%] truncate rounded-full border border-[#DFB565]/60 bg-[#4B0818]/92 px-3 py-1 text-[11px] font-medium tracking-[0.02em] text-ivory-50 shadow-xs backdrop-blur-xs">
+                {item.categoryLabel}
               </span>
-            </div>
-          </figcaption>
-        </figure>
-      ))}
+
+              {/* Bottom-Right Zoom Control Badge */}
+              <span
+                aria-hidden="true"
+                className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DFB565]/75 bg-[#3B0613]/85 text-ivory-50 shadow-xs backdrop-blur-xs transition-transform duration-200 group-hover:scale-108 group-hover:bg-[#650D22]"
+              >
+                <ZoomIn className="h-4 w-4" />
+              </span>
+            </button>
+
+            {/* Top-Right Save / Favorite Heart Toggle */}
+            <button
+              type="button"
+              aria-pressed={isSaved}
+              aria-label={isSaved ? `Remove ${item.title} from saved` : `Save ${item.title}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleSave(item.id);
+              }}
+              className="absolute right-2.5 top-2.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DFB565]/70 bg-[#3B0613]/72 text-ivory-50 backdrop-blur-xs transition-all duration-200 hover:scale-108 hover:bg-[#650D22]"
+            >
+              <Heart
+                className={cn(
+                  "h-4 w-4 transition-colors",
+                  isSaved ? "fill-[#E8C073] text-[#E8C073]" : "text-ivory-50"
+                )}
+                aria-hidden="true"
+              />
+            </button>
+
+            <figcaption className="sr-only">
+              {item.title} — {item.caption} ({item.attribution})
+            </figcaption>
+          </motion.figure>
+        );
+      })}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { MobileFooterAccordion } from "@/components/layout/MobileFooterAccordion";
 import {
   LotusDivider,
   LotusLogoMark,
@@ -46,12 +47,26 @@ function FooterColumn({
 export function Footer() {
   const year = new Date().getFullYear();
 
+  const phoneText =
+    businessContact.phone.verified && businessContact.phone.value
+      ? businessContact.phone.value
+      : "Pending verified number";
+  const whatsappText =
+    businessContact.whatsapp.verified && businessContact.whatsapp.value
+      ? businessContact.whatsapp.value
+      : "WhatsApp pending";
+  const emailText =
+    businessContact.email.verified && businessContact.email.value
+      ? businessContact.email.value
+      : "Email pending";
+
   return (
     <footer className="bg-maroon-radial relative border-t-2 border-gold-400/50 text-ivory-100">
-      <Container className="py-14 md:py-18">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-10 lg:grid-cols-12">
+      <Container className="py-12 md:py-16 lg:py-18">
+        {/* Desktop 5-column layout (100% preserved) */}
+        <div className="hidden gap-10 lg:grid lg:grid-cols-12">
           {/* Brand introduction */}
-          <div className="col-span-2 lg:col-span-4">
+          <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
               <LotusLogoMark className="h-10 w-14" />
               <span className="font-serif text-2xl font-semibold leading-tight text-ivory-50">
@@ -91,35 +106,48 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-ivory-100/80">
               <li className="flex items-start gap-2">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
-                <span>
-                  {businessContact.phone.verified && businessContact.phone.value
-                    ? businessContact.phone.value
-                    : "Pending verified number"}
-                </span>
+                <span>{phoneText}</span>
               </li>
               <li className="flex items-start gap-2">
                 <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp" />
-                <span>
-                  {businessContact.whatsapp.verified && businessContact.whatsapp.value
-                    ? businessContact.whatsapp.value
-                    : "WhatsApp pending"}
-                </span>
+                <span>{whatsappText}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
-                <span>
-                  {businessContact.email.verified && businessContact.email.value
-                    ? businessContact.email.value
-                    : "Email pending"}
-                </span>
+                <span>{emailText}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <LotusDivider className="mx-auto my-10 h-5 w-full max-w-md text-gold-400/65" />
+        {/* Mobile/Tablet brand header + expandable footer groups (< lg) */}
+        <div className="lg:hidden">
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <LotusLogoMark className="h-9 w-12" />
+            <span className="font-serif text-xl font-semibold leading-tight text-ivory-50">
+              {siteConfig.brandName}
+            </span>
+          </Link>
+          <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-ivory-100/80">
+            Bridal, wedding, festive, and custom mehndi artistry crafted with
+            care for celebrations across Varanasi, Uttar Pradesh.
+          </p>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-gold-300/90">
+            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            {siteConfig.region.city}, {siteConfig.region.state}
+          </p>
 
-        <div className="flex flex-col items-center justify-between gap-3 text-center text-xs text-ivory-200/75 sm:flex-row sm:text-left">
+          <MobileFooterAccordion
+            quickLinks={footerQuickLinks}
+            popularServices={footerPopularServices}
+            serviceAreas={footerServiceAreas}
+            contact={{ phoneText, whatsappText, emailText }}
+          />
+        </div>
+
+        <LotusDivider className="mx-auto my-8 hidden h-5 w-full max-w-md text-gold-400/65 lg:my-10 lg:block" />
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center text-xs text-ivory-200/75 sm:flex-row sm:text-left lg:mt-0">
           <p>
             &copy; {year} {siteConfig.brandName}. All rights reserved.
           </p>

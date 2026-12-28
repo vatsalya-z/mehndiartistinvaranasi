@@ -8,6 +8,7 @@ import { useCallback, useState, type MouseEvent } from "react";
 import { Container } from "@/components/layout/Container";
 import { MiniLotusCrest } from "@/components/ornaments/HennaOrnament";
 import { HeroArchBackdrop } from "@/components/ornaments/HeroArchBackdrop";
+import { MobileRoyalHero } from "@/components/sections/MobileRoyalHero";
 import { mediaAssets } from "@/config/media";
 import { motion as motionTokens } from "@/design-system/tokens";
 import { trackEvent } from "@/lib/analytics/ga4";
@@ -47,12 +48,19 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section
-      aria-labelledby="hero-heading"
-      onMouseMove={handlePointerMove}
-      onMouseLeave={handlePointerLeave}
-      className="hero-golden-hour-bg relative isolate overflow-hidden border-t border-[#E1C9A3]/65 pb-0 pt-7 sm:pb-24 sm:pt-14 lg:min-h-[565px] lg:pb-32 lg:pt-16 xl:min-h-[620px] xl:pb-36 xl:pt-20"
-    >
+    <>
+      {/* Mobile-only (< sm) Royal Kashi Bridal Experience Hero */}
+      <div className="sm:hidden">
+        <MobileRoyalHero />
+      </div>
+
+      {/* Desktop & Tablet (sm+) Approved Hero — 100% Preserved */}
+      <section
+        aria-labelledby="hero-heading"
+        onMouseMove={handlePointerMove}
+        onMouseLeave={handlePointerLeave}
+        className="hero-golden-hour-bg relative isolate hidden overflow-hidden border-t border-[#E1C9A3]/65 pb-24 pt-14 sm:block lg:min-h-[565px] lg:pb-32 lg:pt-16 xl:min-h-[620px] xl:pb-36 xl:pt-20"
+      >
       {/* Golden-hour sunlit wall, diagonal colonnade rays & left fluted-glass arch */}
       <HeroArchBackdrop />
 
@@ -221,34 +229,7 @@ export function HeroSection() {
           </motion.ul>
         </div>
       </Container>
-
-      {/* Seamless full-bleed mobile bridal photo matching desktop composition */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: motionTokens.durations.base,
-          delay: 0.34,
-          ease: motionTokens.easings.luxury,
-        }}
-        className="pointer-events-none relative z-[2] -mt-2 h-[245px] w-full sm:hidden"
-      >
-        <div className="mask-hero-photo-mobile relative h-full w-full">
-          <Image
-            src={mediaAssets.heroBridalVaranasi.src}
-            alt={mediaAssets.heroBridalVaranasi.alt}
-            fill
-            priority
-            quality={95}
-            sizes="100vw"
-            className="object-cover object-[52%_center]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FFF8EE] via-[#FFF8EE]/55 to-transparent"
-          />
-        </div>
-      </motion.div>
     </section>
+    </>
   );
 }

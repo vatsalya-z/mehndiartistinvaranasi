@@ -1,8 +1,10 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { Container } from "@/components/layout/Container";
 import { Navigation } from "@/components/layout/Navigation";
 import {
@@ -14,9 +16,18 @@ import { useConsultation } from "@/components/providers/ConsultationProvider";
 import { primaryNav } from "@/config/navigation";
 import { trackEvent } from "@/lib/analytics/ga4";
 import { cn } from "@/lib/cn";
+import { usePrefersReducedMotion } from "@/lib/motion/hooks";
+
+const emptySubscribe = () => () => {};
 
 export function Header() {
   const { openConsultation } = useConsultation();
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -34,10 +45,15 @@ export function Header() {
   useEffect(() => {
     if (!drawerOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     const triggerEl = triggerRef.current;
     document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
+    document.documentElement.style.overflow = "hidden";
+
+    const focusRaf = window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -65,92 +81,44 @@ export function Header() {
 
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      window.cancelAnimationFrame(focusRaf);
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
       document.removeEventListener("keydown", onKeyDown);
       triggerEl?.focus();
     };
   }, [drawerOpen]);
 
-  return (
-    <header
-      className={cn(
-        "sticky top-0 z-[40] w-full transition-all duration-300",
-        scrolled
-          ? "border-b border-gold-500/35 bg-ivory-50/95 shadow-[0_8px_24px_-16px_rgba(63,11,23,0.28)] backdrop-blur-md"
-          : "border-b border-gold-500/15 bg-ivory-50/88 backdrop-blur-sm"
-      )}
-    >
-      <Container>
-        <div className="flex h-16 items-center justify-between gap-3 lg:h-[78px]">
-          {/* Left: Royal lotus mark + stacked two-line serif wordmark matching reference */}
-          <Link
-            href="/"
-            className="group inline-flex shrink-0 items-center gap-2.5 focus-visible:rounded-md"
-          >
-            <LotusLogoMark className="h-9 w-12 transition-transform duration-300 group-hover:scale-105 lg:h-10 lg:w-14" />
-            <span className="flex flex-col font-serif text-[17px] font-bold leading-[1.04] tracking-[-0.01em] text-maroon-800 lg:text-[20px]">
-              <span>Mehndi Artist</span>
-              <span>in Varanasi</span>
-            </span>
-          </Link>
-
-          {/* Center: Desktop pill/dropdown nav */}
-          <div className="hidden items-center lg:flex">
-            <Navigation items={primaryNav} ariaLabel="Main navigation" />
-          </div>
-
-          {/* Right: Gold-bordered maroon WhatsApp booking pill */}
-          <div className="hidden shrink-0 items-center lg:flex">
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent("whatsapp_click", {
-                  service_category: "General Enquiry",
-                  source_location: "desktop_header",
-                });
-                openConsultation("Book on WhatsApp");
-              }}
-              className="gold-bevel-frame group rounded-full p-[1.5px] shadow-[0_8px_20px_-8px_rgba(63,11,23,0.45)] transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <span className="maroon-pill-gradient inline-flex items-center gap-2.5 rounded-full px-5 py-2 text-[13px] font-semibold tracking-[0.01em] text-white">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-whatsapp text-white shadow-xs">
-                  <WhatsAppIcon className="h-3.5 w-3.5" />
-                </span>
-                <span>Book on WhatsApp</span>
-              </span>
-            </button>
-          </div>
-
-          {/* Mobile: Crisp maroon hamburger trigger */}
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={drawerOpen}
-            aria-controls="mobile-nav-drawer"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-maroon-800 transition-colors hover:bg-maroon-100/60 lg:hidden"
-          >
-            <Menu className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
-          </button>
-        </div>
-      </Container>
-
-      {/* Mobile slide-in luxury maroon drawer */}
+  const mobileDrawer = (
+    <AnimatePresence>
       {drawerOpen ? (
-        <div className="fixed inset-0 z-[50] lg:hidden">
-          <div
+        <div className="fixed inset-0 z-[100] lg:hidden">
+          <motion.div
             aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.12 : 0.22 }}
             onClick={() => setDrawerOpen(false)}
-            className="fixed inset-0 bg-maroon-950/65 backdrop-blur-xs"
+            className="fixed inset-0 bg-maroon-950/70 backdrop-blur-xs"
           />
-          <div
+          <motion.div
             id="mobile-nav-drawer"
             ref={drawerRef}
             role="dialog"
             aria-modal="true"
             aria-label="Mobile site navigation"
-            className="bg-maroon-radial fixed inset-y-0 right-0 z-[60] flex w-[min(86vw,21.5rem)] flex-col overflow-y-auto border-l-2 border-gold-400/50 p-6 text-ivory-50 shadow-[var(--shadow-maroon-panel)]"
+            initial={
+              prefersReducedMotion ? { opacity: 0 } : { x: "100%" }
+            }
+            animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0.14 }
+                : { type: "spring", stiffness: 360, damping: 34 }
+            }
+            className="bg-maroon-radial fixed inset-y-0 right-0 z-[110] flex h-[100dvh] w-[min(86vw,21.5rem)] flex-col overflow-y-auto overscroll-contain border-l-2 border-gold-400/50 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-ivory-50 shadow-[var(--shadow-maroon-panel)]"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -205,9 +173,80 @@ export function Header() {
                 </span>
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       ) : null}
-    </header>
+    </AnimatePresence>
+  );
+
+  return (
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-[40] w-full transition-all duration-300",
+          scrolled
+            ? "border-b border-gold-500/35 bg-ivory-50/95 shadow-[0_8px_24px_-16px_rgba(63,11,23,0.28)] backdrop-blur-md"
+            : "border-b border-gold-500/15 bg-ivory-50/88 backdrop-blur-sm"
+        )}
+      >
+        <Container>
+          <div className="flex h-16 items-center justify-between gap-3 lg:h-[78px]">
+            {/* Left: Royal lotus mark + stacked two-line serif wordmark matching reference */}
+            <Link
+              href="/"
+              className="group inline-flex shrink-0 items-center gap-2.5 focus-visible:rounded-md"
+            >
+              <LotusLogoMark className="h-9 w-12 transition-transform duration-300 group-hover:scale-105 lg:h-10 lg:w-14" />
+              <span className="flex flex-col font-serif text-[17px] font-bold leading-[1.04] tracking-[-0.01em] text-maroon-800 lg:text-[20px]">
+                <span>Mehndi Artist</span>
+                <span>in Varanasi</span>
+              </span>
+            </Link>
+
+            {/* Center: Desktop pill/dropdown nav */}
+            <div className="hidden items-center lg:flex">
+              <Navigation items={primaryNav} ariaLabel="Main navigation" />
+            </div>
+
+            {/* Right: Gold-bordered maroon WhatsApp booking pill */}
+            <div className="hidden shrink-0 items-center lg:flex">
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent("whatsapp_click", {
+                    service_category: "General Enquiry",
+                    source_location: "desktop_header",
+                  });
+                  openConsultation("Book on WhatsApp");
+                }}
+                className="gold-bevel-frame group rounded-full p-[1.5px] shadow-[0_8px_20px_-8px_rgba(63,11,23,0.45)] transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                <span className="maroon-pill-gradient inline-flex items-center gap-2.5 rounded-full px-5 py-2 text-[13px] font-semibold tracking-[0.01em] text-white">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-whatsapp text-white shadow-xs">
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                  </span>
+                  <span>Book on WhatsApp</span>
+                </span>
+              </button>
+            </div>
+
+            {/* Mobile: Crisp maroon hamburger trigger */}
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-nav-drawer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-maroon-800 transition-colors hover:bg-maroon-100/60 lg:hidden"
+            >
+              <Menu className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </div>
+        </Container>
+      </header>
+
+      {isClient ? createPortal(mobileDrawer, document.body) : null}
+    </>
   );
 }

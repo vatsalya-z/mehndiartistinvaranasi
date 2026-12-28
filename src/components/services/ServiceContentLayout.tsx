@@ -1,14 +1,8 @@
 import { JsonLd } from "@/components/seo/JsonLd";
-import { BookingCTA } from "@/components/services/BookingCTA";
-import { DesignVariations } from "@/components/services/DesignVariations";
-import { OccasionSection } from "@/components/services/OccasionSection";
-import { RelatedServices } from "@/components/services/RelatedServices";
-import { ServiceBenefits } from "@/components/services/ServiceBenefits";
-import { ServiceFAQs } from "@/components/services/ServiceFAQs";
-import { ServiceHero } from "@/components/services/ServiceHero";
-import { ServiceImageGallery } from "@/components/services/ServiceImageGallery";
-import { ServiceIntroduction } from "@/components/services/ServiceIntroduction";
-import { getGalleryCategoryForService } from "@/data/gallery";
+import { BridalAboutSection } from "@/components/services/bridal/BridalAboutSection";
+import { BridalDesignVariations } from "@/components/services/bridal/BridalDesignVariations";
+import { BridalHeroSection } from "@/components/services/bridal/BridalHeroSection";
+import { BridalLowerEditorialSections } from "@/components/services/bridal/BridalLowerEditorialSections";
 import { getRelatedServices, type ServicePageData } from "@/data/services";
 import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo/jsonld";
 
@@ -16,6 +10,11 @@ interface ServiceContentLayoutProps {
   service: ServicePageData;
 }
 
+/**
+ * Unified luxury editorial layout shared across ALL 10 individual mehndi service pages.
+ * Each page dynamically renders its own unique photography, variations, visual study,
+ * highlights, occasions, optional materials note, related services, FAQs, and JSON-LD.
+ */
 export function ServiceContentLayout({ service }: ServiceContentLayoutProps) {
   const related = getRelatedServices(service);
 
@@ -39,18 +38,10 @@ export function ServiceContentLayout({ service }: ServiceContentLayoutProps) {
 
   return (
     <>
-      <ServiceHero service={service} breadcrumbs={breadcrumbs} />
-      <ServiceIntroduction service={service} />
-      <DesignVariations service={service} />
-      <ServiceImageGallery service={service} />
-      <ServiceBenefits service={service} />
-      <OccasionSection service={service} />
-      <BookingCTA service={service} />
-      <RelatedServices
-        related={related}
-        galleryCategory={getGalleryCategoryForService(service.slug)}
-      />
-      <ServiceFAQs service={service} />
+      <BridalHeroSection service={service} breadcrumbs={breadcrumbs} />
+      <BridalAboutSection service={service} />
+      <BridalDesignVariations service={service} />
+      <BridalLowerEditorialSections service={service} related={related} />
 
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={serviceSchema} />
