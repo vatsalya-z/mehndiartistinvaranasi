@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { AboutRoyalHero } from "@/components/about/AboutRoyalHero";
+import { CraftStandardsShowcase } from "@/components/about/CraftStandardsShowcase";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { TiltCard3D } from "@/components/motion/TiltCard3D";
@@ -27,33 +27,6 @@ export const metadata: Metadata = createPageMetadata({
   path: "/about",
   ogImage: mediaAssets.heroBridalVaranasi.src,
 });
-
-const CRAFT_PILLARS = [
-  {
-    num: "01",
-    title: "Skin-Conscious Preparation",
-    description:
-      "Henna preferences, skin sensitivities, and care guidance are discussed transparently well before your ceremony date.",
-  },
-  {
-    num: "02",
-    title: "Architectural Symmetry",
-    description:
-      "Mirror-balanced palms, structured wrist bands, and clear spacing keep every motif crisp in daylight and bridal portraits.",
-  },
-  {
-    num: "03",
-    title: "Banarasi Ensemble Harmony",
-    description:
-      "Saree borders, lehenga zardozi, and heirloom jewellery inspire the rhythm of personalized bridal compositions.",
-  },
-  {
-    num: "04",
-    title: "Unhurried Event Pacing",
-    description:
-      "Seated scheduling adapts gracefully to home courtyards, heritage hotels, and multi-day wedding venues across Varanasi.",
-  },
-] as const;
 
 const REPERTOIRE_ITEMS = [
   {
@@ -155,88 +128,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* SECTION 3 — The Anatomy of Our Craft (Diptych + 4 Numbered Pillars) */}
-      <section
-        aria-labelledby="craft-standards-heading"
-        className="bg-ivory-50 py-14 sm:py-18 lg:py-22"
-      >
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Layered Double-Arch Photographic Diptych */}
-            <div className="lg:col-span-6">
-              <Reveal>
-                <div className="relative mx-auto h-[370px] max-w-[490px] sm:h-[460px] lg:mx-0">
-                  <div className="absolute left-0 top-0 h-[78%] w-[64%] rounded-b-[18px] rounded-t-[180px] border-[1.5px] border-[#D9BF96] bg-[#FFFBF4] p-2 shadow-[0_22px_44px_-18px_rgba(63,11,23,0.26)]">
-                    <div className="relative h-full w-full overflow-hidden rounded-b-[12px] rounded-t-[170px] bg-ivory-200">
-                      <Image
-                        src={mediaAssets.rajasthaniMehndi.src}
-                        alt={mediaAssets.rajasthaniMehndi.alt}
-                        fill
-                        sizes="(max-width: 1024px) 60vw, 310px"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="absolute bottom-0 right-0 h-[62%] w-[56%] rounded-[18px] border-[1.5px] border-[#D9BF96] bg-[#FFFBF4] p-2 shadow-[0_24px_48px_-16px_rgba(63,11,23,0.34)]">
-                    <div className="relative h-full w-full overflow-hidden rounded-[11px] bg-ivory-200">
-                      <Image
-                        src={mediaAssets.bridalMehndi.src}
-                        alt={mediaAssets.bridalMehndi.alt}
-                        fill
-                        sizes="(max-width: 1024px) 52vw, 270px"
-                        className="object-cover"
-                        style={{
-                          objectPosition: mediaAssets.bridalMehndi.objectPosition,
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-                <p className="mx-auto mt-4 max-w-[490px] text-center text-[11px] tracking-[0.03em] text-ink-500 lg:mx-0 lg:text-left">
-                  Illustrative licensed mehndi photography shown for design
-                  preview.
-                </p>
-              </Reveal>
-            </div>
-
-            {/* 4 Vertical Editorial Craft Standards */}
-            <div className="lg:col-span-6">
-              <Reveal>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8E6624]">
-                  The Anatomy of Our Craft
-                </p>
-                <h2
-                  id="craft-standards-heading"
-                  className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.06] text-[#5E1520]"
-                >
-                  Four Quiet Standards Behind Every Line
-                </h2>
-              </Reveal>
-
-              <div className="mt-7 divide-y divide-gold-500/35 border-y border-gold-500/35">
-                {CRAFT_PILLARS.map((item, idx) => (
-                  <Reveal key={item.num} delay={idx * 0.05}>
-                    <div className="grid grid-cols-[44px_1fr] gap-4 py-5 sm:grid-cols-[52px_1fr]">
-                      <span className="font-serif text-3xl font-semibold leading-none text-[#C49A55] sm:text-[32px]">
-                        {item.num}
-                      </span>
-                      <div>
-                        <h3 className="font-serif text-[22px] font-bold leading-snug text-[#3F0B17] sm:text-2xl">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-[#58443C]">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      {/* SECTION 3 — Interactive 3D Royal Craft Atelier Showcase */}
+      <CraftStandardsShowcase />
 
       {/* SECTION 4 — Deep Maroon Velvet Heritage Band */}
       <section
