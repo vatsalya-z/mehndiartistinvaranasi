@@ -1,28 +1,23 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { Navigation } from "@/components/layout/Navigation";
-import {
-  LotusDivider,
-  WhatsAppIcon,
-} from "@/components/ornaments/HennaOrnament";
+import { RoyalMobileDrawer } from "@/components/layout/RoyalMobileDrawer";
+import { WhatsAppIcon } from "@/components/ornaments/HennaOrnament";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
 import { primaryNav } from "@/config/navigation";
 import { trackEvent } from "@/lib/analytics/ga4";
 import { cn } from "@/lib/cn";
-import { usePrefersReducedMotion } from "@/lib/motion/hooks";
 
 const emptySubscribe = () => () => {};
 
 export function Header() {
   const { openConsultation } = useConsultation();
-  const prefersReducedMotion = usePrefersReducedMotion();
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -90,88 +85,12 @@ export function Header() {
   }, [drawerOpen]);
 
   const mobileDrawer = (
-    <AnimatePresence>
-      {drawerOpen ? (
-        <div className="fixed inset-0 z-[100] lg:hidden">
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0.12 : 0.22 }}
-            onClick={() => setDrawerOpen(false)}
-            className="fixed inset-0 bg-maroon-950/70 backdrop-blur-xs"
-          />
-          <motion.div
-            id="mobile-nav-drawer"
-            ref={drawerRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile site navigation"
-            initial={
-              prefersReducedMotion ? { opacity: 0 } : { x: "100%" }
-            }
-            animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0.14 }
-                : { type: "spring", stiffness: 360, damping: 34 }
-            }
-            className="bg-maroon-radial fixed inset-y-0 right-0 z-[110] flex h-[100dvh] w-[min(86vw,21.5rem)] flex-col overflow-y-auto overscroll-contain border-l-2 border-gold-400/50 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-ivory-50 shadow-[var(--shadow-maroon-panel)]"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <BrandLogo variant="dark" className="h-[52px] w-auto" />
-                <span className="sr-only">Mehndi Artist in Varanasi</span>
-              </div>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                aria-label="Close navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-300/40 text-gold-300 transition-colors hover:bg-white/10"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <LotusDivider className="my-4 h-5 w-full text-gold-400/70" />
-
-            <Navigation
-              items={primaryNav}
-              orientation="vertical"
-              tone="maroon"
-              ariaLabel="Mobile navigation"
-              onNavigate={() => setDrawerOpen(false)}
-              className="flex-1"
-            />
-
-            <div className="mt-6 border-t border-gold-300/25 pt-5">
-              <button
-                type="button"
-                onClick={() => {
-                  trackEvent("whatsapp_click", {
-                    service_category: "General Enquiry",
-                    source_location: "mobile_drawer",
-                  });
-                  setDrawerOpen(false);
-                  openConsultation("Book on WhatsApp");
-                }}
-                className="gold-bevel-frame w-full rounded-full p-[1.5px]"
-              >
-                <span className="maroon-pill-gradient flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-whatsapp text-white">
-                    <WhatsAppIcon className="h-3.5 w-3.5" />
-                  </span>
-                  <span>Book on WhatsApp</span>
-                </span>
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      ) : null}
-    </AnimatePresence>
+    <RoyalMobileDrawer
+      open={drawerOpen}
+      onClose={() => setDrawerOpen(false)}
+      drawerRef={drawerRef}
+      closeButtonRef={closeButtonRef}
+    />
   );
 
   return (

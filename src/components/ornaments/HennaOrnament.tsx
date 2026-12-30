@@ -617,5 +617,114 @@ export function JharokhaCornerFiligree({
   );
 }
 
+/**
+ * Multi-layered ornate Indian bridal henna lotus & paisley mandala SVG artwork
+ * designed to evoke fine-line copper/rose-gold filigree etched into deep velvet burgundy.
+ */
+export function RoyalHennaMandala({ className }: OrnamentProps) {
+  return (
+    <svg
+      viewBox="0 0 360 360"
+      fill="none"
+      aria-hidden="true"
+      className={cn("pointer-events-none select-none", className)}
+    >
+      <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        {/* Outer delicate dashed halo */}
+        <circle cx="180" cy="180" r="170" strokeWidth="0.8" strokeDasharray="2 7" opacity="0.52" />
+
+        {/* Tier 4: 16 outer scalloped crown arches with lotus finials & pearl beads */}
+        {Array.from({ length: 16 }).map((_, idx) => (
+          <g key={`t4-${idx}`} transform={`rotate(${idx * 22.5} 180 180)`}>
+            <path
+              d="M150 48 C164 36 174 22 180 14 C186 22 196 36 210 48"
+              strokeWidth="1.25"
+              opacity="0.86"
+            />
+            <path
+              d="M156 54 C167 44 175 32 180 24 C185 32 193 44 204 54"
+              strokeWidth="0.85"
+              opacity="0.58"
+            />
+            <path
+              d="M174 28 C178 21 182 21 186 28"
+              strokeWidth="0.8"
+              opacity="0.65"
+            />
+            <circle cx="180" cy="8" r="2.2" fill="currentColor" stroke="none" opacity="0.72" />
+            <circle cx="163" cy="30" r="1.1" fill="currentColor" stroke="none" opacity="0.55" />
+            <circle cx="197" cy="30" r="1.1" fill="currentColor" stroke="none" opacity="0.55" />
+          </g>
+        ))}
+
+        {/* Concentric framing rings */}
+        <circle cx="180" cy="180" r="132" strokeWidth="1.15" opacity="0.76" />
+        <circle cx="180" cy="180" r="126" strokeWidth="0.75" opacity="0.52" />
+
+        {/* Tier 3: 16 ornate pointed ogee lotus petals with filigree veins & bead accents */}
+        {Array.from({ length: 16 }).map((_, idx) => (
+          <g key={`t3-${idx}`} transform={`rotate(${idx * 22.5 + 11.25} 180 180)`}>
+            <path
+              d="M180 54 C198 76 204 102 180 126 C156 102 162 76 180 54 Z"
+              strokeWidth="1.2"
+              opacity="0.88"
+            />
+            <path
+              d="M180 65 C191 81 194 98 180 116 C166 98 169 81 180 65 Z"
+              strokeWidth="0.8"
+              opacity="0.6"
+            />
+            <path d="M180 68 V114" strokeWidth="0.75" opacity="0.5" />
+            <path d="M180 82 L189 92 M180 82 L171 92" strokeWidth="0.7" opacity="0.48" />
+            <circle cx="180" cy="49" r="1.5" fill="currentColor" stroke="none" opacity="0.68" />
+          </g>
+        ))}
+
+        {/* Middle beaded ring */}
+        <circle cx="180" cy="180" r="96" strokeWidth="1.1" opacity="0.82" />
+        <circle cx="180" cy="180" r="90" strokeWidth="0.75" strokeDasharray="1.5 4.5" opacity="0.68" />
+
+        {/* Tier 2: 12 overlapping Mughal lotus petals */}
+        {Array.from({ length: 12 }).map((_, idx) => (
+          <g key={`t2-${idx}`} transform={`rotate(${idx * 30} 180 180)`}>
+            <path
+              d="M180 88 C197 104 199 124 180 144 C161 124 163 104 180 88 Z"
+              strokeWidth="1.3"
+              opacity="0.92"
+            />
+            <path
+              d="M180 98 C190 110 191 122 180 135 C169 122 170 110 180 98 Z"
+              strokeWidth="0.85"
+              opacity="0.62"
+            />
+            <path d="M180 100 V132" strokeWidth="0.75" opacity="0.52" />
+          </g>
+        ))}
+
+        {/* Inner collar ring */}
+        <circle cx="180" cy="180" r="56" strokeWidth="1.2" opacity="0.85" />
+        <circle cx="180" cy="180" r="50" strokeWidth="0.8" opacity="0.58" />
+
+        {/* Tier 1: 8-petal inner bridal rosette */}
+        {Array.from({ length: 8 }).map((_, idx) => (
+          <g key={`t1-${idx}`} transform={`rotate(${idx * 45} 180 180)`}>
+            <path
+              d="M180 130 C192 142 192 156 180 166 C168 156 168 142 180 130 Z"
+              strokeWidth="1.25"
+              opacity="0.92"
+            />
+            <circle cx="180" cy="149" r="2" fill="currentColor" stroke="none" opacity="0.65" />
+          </g>
+        ))}
+
+        {/* Center jeweled medallion */}
+        <circle cx="180" cy="180" r="18" strokeWidth="1.3" opacity="0.9" />
+        <circle cx="180" cy="180" r="11" strokeWidth="0.9" opacity="0.72" />
+        <circle cx="180" cy="180" r="4.5" fill="currentColor" stroke="none" opacity="0.8" />
+      </g>
+    </svg>
+  );
+}
+
 /** Legacy alias preserved for Phase 1 imports. */
 export const BrandEmblem = LotusLogoMark;
