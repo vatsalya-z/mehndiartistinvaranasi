@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { GA4Script, GTMNoScript } from "@/components/analytics/GA4Script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MobileStickyBottomBar } from "@/components/layout/MobileStickyBottomBar";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { ConsultationProvider } from "@/components/providers/ConsultationProvider";
 import { MotionProvider } from "@/components/providers/MotionProvider";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <Footer />
               </div>
               <FloatingWhatsAppButton />
+              <MobileStickyBottomBar />
             </SmoothScrollProvider>
           </ConsultationProvider>
         </MotionProvider>

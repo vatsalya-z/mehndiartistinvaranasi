@@ -61,7 +61,7 @@ export function Footer() {
       : "Email pending";
 
   return (
-    <footer className="bg-maroon-radial relative border-t-2 border-gold-400/50 text-ivory-100">
+    <footer className="bg-maroon-radial relative border-t-2 border-gold-400/50 pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-ivory-100 lg:pb-0">
       <Container className="py-12 md:py-16 lg:py-18">
         {/* Desktop 5-column layout (100% preserved) */}
         <div className="hidden gap-10 lg:grid lg:grid-cols-12">

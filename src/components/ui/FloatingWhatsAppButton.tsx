@@ -47,7 +47,7 @@ export function FloatingWhatsAppButton() {
     <div
       role="group"
       aria-label="Quick contact options"
-      className="fixed bottom-4 right-3.5 z-[45] flex flex-col items-center gap-2.5 pb-[env(safe-area-inset-bottom)] sm:bottom-6 sm:right-5 sm:gap-3"
+      className="fixed bottom-4 right-3.5 z-[45] hidden flex-col items-center gap-2.5 pb-[env(safe-area-inset-bottom)] sm:bottom-6 sm:right-5 sm:gap-3 lg:flex"
     >
       {waUrl ? (
         <a
